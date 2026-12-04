@@ -12,6 +12,13 @@ You can write a few lines about your day. SyStep responds briefly with:
 
 Over time, the app groups recurring moments as **gentle patterns**, not productivity targets or scores.
 
+## Live demo
+
+**https://nasreddinloukriz.github.io/SyStep/** — no account, no API key, no
+setup. The demo runs the local dialogue engine and an encrypted local vault in
+the browser; nothing is sent to a model. Source is MIT:
+https://github.com/NasreddineLoukriz/SyStep
+
 ## Privacy and transparent cloud handoff
 
 Reflection can be personal. Privacy in SyStep supports honest reflection; it is not the product's headline and it is not a promise of perfect detection.

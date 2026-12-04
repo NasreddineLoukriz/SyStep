@@ -1,0 +1,113 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. استكشاف الحالة الحالية (Bug Condition Exploration) وأخذ لقطة أساس": [
+      {
+        "executionId": "30e7e6ae-b189-43ea-b498-3d8140c695d8",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796248528661
+      },
+      {
+        "executionId": "30e7e6ae-b189-43ea-b498-3d8140c695d8",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796248544139
+      },
+      {
+        "executionId": "30e7e6ae-b189-43ea-b498-3d8140c695d8",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796248754965
+      }
+    ],
+    "2. توحيد الاستيرادات على material_ui (D1)": [
+      {
+        "executionId": "30e7e6ae-b189-43ea-b498-3d8140c695d8",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796248528746
+      }
+    ],
+    "3. حذف الاستيراد الفارغ من `service_locator.dart` (D2)": [
+      {
+        "executionId": "30e7e6ae-b189-43ea-b498-3d8140c695d8",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796248528776
+      }
+    ],
+    "4. تأمين `.env` وتخفيف الاعتماد عليه (D4)": [
+      {
+        "executionId": "30e7e6ae-b189-43ea-b498-3d8140c695d8",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796248528809
+      }
+    ],
+    "5. Checkpoint - تحقق بعد الإصلاحات الأساسية": [
+      {
+        "executionId": "30e7e6ae-b189-43ea-b498-3d8140c695d8",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796248528911
+      }
+    ],
+    "6. مخزن الإعدادات و `SettingsCubit` (D4، D5)": [
+      {
+        "executionId": "30e7e6ae-b189-43ea-b498-3d8140c695d8",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796248528948
+      }
+    ],
+    "7. AppBar وإعدادات التطبيق في `AppBootstrap` (D5)": [
+      {
+        "executionId": "30e7e6ae-b189-43ea-b498-3d8140c695d8",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796248528981
+      }
+    ],
+    "8. `DialoguePipeline` وربط شاشة المساء به (D6)": [
+      {
+        "executionId": "30e7e6ae-b189-43ea-b498-3d8140c695d8",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796248529014
+      }
+    ],
+    "9.1 اختبار وحدة لـ `DialoguePipeline` بـ fake ports: يتحقق أن `redactSensitiveData` يُستدعى قبل `generateResponse`، وأن `generateResponse` يستقبل `RedactionMap.redacted` فقط وأن سجل المحادثة المُمرَّر لا يحتوي النص الخام، وأن رمي الحاجب يمنع استدعاء المحرك، وأن رمي المحرك يعيد `PipelineFailure`، وأن مؤشر الأزمة يمنع استدعاء المحرك": [
+      {
+        "executionId": "30e7e6ae-b189-43ea-b498-3d8140c695d8",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796248529049
+      }
+    ],
+    "9.2 تحديث `test/widget_test.dart`: وفّر `ScreenUtilInit` و تسجيلات `GetIt` اللازمة (مخازن في الذاكرة و fake ports) و `BlocProvider` للإعدادات كما في `design.md`، ثم اضخّ `MyApp` وتأكد أن `tester.takeException()` يساوي null وأن `BottomNavigationBar` موجود وأن `Localizations.of<MaterialLocalizations>` غير null داخل `AppBootstrap`": [
+      {
+        "executionId": "30e7e6ae-b189-43ea-b498-3d8140c695d8",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796248529080
+      }
+    ],
+    "9.3 اختبار وحدة لـ `SettingsRepository` بـ `MemorySettingsStore`: أولوية المحفوظ ثم dotenv ثم الافتراضي، وعدم رمي استثناء عند غياب `.env`": [
+      {
+        "executionId": "30e7e6ae-b189-43ea-b498-3d8140c695d8",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796248529111
+      }
+    ],
+    "10. LICENSE و README (D7)": [
+      {
+        "executionId": "30e7e6ae-b189-43ea-b498-3d8140c695d8",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796248529145
+      }
+    ],
+    "11. تصحيح مواصفة `systep` الأصلية (المهمتان 21 و 28)": [
+      {
+        "executionId": "30e7e6ae-b189-43ea-b498-3d8140c695d8",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796248529177
+      }
+    ],
+    "12. Checkpoint نهائي - التحقق الشامل": [
+      {
+        "executionId": "30e7e6ae-b189-43ea-b498-3d8140c695d8",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796248529210
+      }
+    ]
+  }
+}

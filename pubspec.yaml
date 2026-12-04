@@ -1,0 +1,78 @@
+name: systep
+description: "Zero-Leak Privacy Flutter Application"
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.10.0 <4.0.0'
+  
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Privacy Guard (GitHub)
+  # Core rules, arbiter and local ingress/egress protection.
+  sycore_guard:
+    git:
+      url: https://github.com/NasreddineLoukriz/sycore_guard.git
+      ref: v0.5.0
+
+  # Optional Android/Linux Decima PII model. It is conditionally imported, so
+  # Web and iOS builds keep using the lightweight rules-only core guard.
+  sycore_guard_decima:
+    git:
+      url: https://github.com/NasreddineLoukriz/sycore_guard.git
+      ref: v0.5.0
+      path: packages/sycore_guard_decima
+
+  # Encryption & Vault (GitHub)
+  sycore_client:
+    git:
+      url: https://github.com/NasreddineLoukriz/SyCore
+      path: packages/sycore_client
+      ref: v0.1.0-alpha.3
+
+  # State Management (BLoC)
+  flutter_bloc: ^8.1.0
+  bloc: ^8.1.0
+  freezed_annotation: ^2.4.0
+
+  # Essential packages
+  get_it: ^7.6.0
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  intl: any
+  flutter_localizations:
+    sdk: flutter
+  google_generative_ai: ^0.4.0
+  flutter_dotenv: ^5.1.0
+
+  # Responsive UI
+  flutter_screenutil: ^5.9.0
+
+  # Utilities
+  uuid: ^4.0.0
+  crypto: ^3.0.0
+  cupertino_icons: ^1.0.8
+  url_launcher: ^6.2.0
+  path_provider: ^2.1.0
+
+  material_ui: ^1.11.1
+  cupertino_ui: ^1.1.7
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+  hive_generator: ^2.0.0
+  build_runner: ^2.4.0
+  freezed: ^2.4.0
+
+flutter:
+  uses-material-design: true
+  generate: true
+
+  assets:
+    - assets/localization/
+    - assets/images/

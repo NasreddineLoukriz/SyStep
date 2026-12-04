@@ -1,0 +1,343 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Create Flutter project and configure pubspec.yaml": [
+      {
+        "executionId": "0bbdf60b-3b84-4643-89d5-6296f198e065",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795979927200
+      },
+      {
+        "executionId": "0bbdf60b-3b84-4643-89d5-6296f198e065",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795979939755
+      },
+      {
+        "executionId": "0bbdf60b-3b84-4643-89d5-6296f198e065",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795980240543
+      }
+    ],
+    "2. Set up project directory structure": [
+      {
+        "executionId": "0bbdf60b-3b84-4643-89d5-6296f198e065",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795979927320
+      },
+      {
+        "executionId": "0bbdf60b-3b84-4643-89d5-6296f198e065",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795980244871
+      }
+    ],
+    "3. Set up service locator and dependency injection (get_it)": [
+      {
+        "executionId": "0bbdf60b-3b84-4643-89d5-6296f198e065",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795979927403
+      },
+      {
+        "executionId": "0bbdf60b-3b84-4643-89d5-6296f198e065",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795980245114
+      }
+    ],
+    "4. Create core exceptions and error handling": [
+      {
+        "executionId": "0bbdf60b-3b84-4643-89d5-6296f198e065",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795979927456
+      },
+      {
+        "executionId": "0bbdf60b-3b84-4643-89d5-6296f198e065",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795980245151
+      }
+    ],
+    "5. Create abstract port interfaces (Ports)": [
+      {
+        "executionId": "0bbdf60b-3b84-4643-89d5-6296f198e065",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795979927530
+      },
+      {
+        "executionId": "0bbdf60b-3b84-4643-89d5-6296f198e065",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795980245392
+      }
+    ],
+    "6. Create domain entities (Data Models)": [
+      {
+        "executionId": "0bbdf60b-3b84-4643-89d5-6296f198e065",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795979927570
+      },
+      {
+        "executionId": "0bbdf60b-3b84-4643-89d5-6296f198e065",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795980245599
+      }
+    ],
+    "10. Implement LocalFallbackVaultAdapter (fallback encrypted storage)": [
+      {
+        "executionId": "0bbdf60b-3b84-4643-89d5-6296f198e065",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795979927618
+      },
+      {
+        "executionId": "a8c66216-14dc-4a52-a2f1-7e588fd43531",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795983291424
+      }
+    ],
+    "12. Create repository patterns for data access": [
+      {
+        "executionId": "0bbdf60b-3b84-4643-89d5-6296f198e065",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795979927651
+      },
+      {
+        "executionId": "b3533a6e-b6b9-4a29-904b-cc5af3482534",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795985081882
+      }
+    ],
+    "13. Create Provider-based state managers": [
+      {
+        "executionId": "0bbdf60b-3b84-4643-89d5-6296f198e065",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795979927691
+      },
+      {
+        "executionId": "b3533a6e-b6b9-4a29-904b-cc5af3482534",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795985081920
+      }
+    ],
+    "14. Create core UI components": [
+      {
+        "executionId": "0bbdf60b-3b84-4643-89d5-6296f198e065",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795979927740
+      },
+      {
+        "executionId": "f26fb224-d786-4491-b081-5f52914f5f21",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795985434310
+      },
+      {
+        "executionId": "f26fb224-d786-4491-b081-5f52914f5f21",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795986252651
+      }
+    ],
+    "18. Create Home Screen with tab navigation": [
+      {
+        "executionId": "0bbdf60b-3b84-4643-89d5-6296f198e065",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795979927792
+      },
+      {
+        "executionId": "f26fb224-d786-4491-b081-5f52914f5f21",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795986253660
+      }
+    ],
+    "19. Set up localization (AR + EN)": [
+      {
+        "executionId": "0bbdf60b-3b84-4643-89d5-6296f198e065",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795979927860
+      },
+      {
+        "executionId": "8dda0138-110b-4c43-84a8-6eafa584a5f7",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795986611765
+      },
+      {
+        "executionId": "8dda0138-110b-4c43-84a8-6eafa584a5f7",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795987098714
+      }
+    ],
+    "20. Implement theme support (Light/Dark)": [
+      {
+        "executionId": "0bbdf60b-3b84-4643-89d5-6296f198e065",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795979927920
+      },
+      {
+        "executionId": "8dda0138-110b-4c43-84a8-6eafa584a5f7",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795987098914
+      }
+    ],
+    "22. Set up testing framework": [
+      {
+        "executionId": "0bbdf60b-3b84-4643-89d5-6296f198e065",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795979927952
+      },
+      {
+        "executionId": "0f160c62-4f40-47a8-9e73-9112e4369778",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795987829037
+      },
+      {
+        "executionId": "0f160c62-4f40-47a8-9e73-9112e4369778",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795988512145
+      }
+    ],
+    "23. Write comprehensive unit tests": [
+      {
+        "executionId": "0bbdf60b-3b84-4643-89d5-6296f198e065",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795979928005
+      }
+    ],
+    "24. Write integration tests": [
+      {
+        "executionId": "0bbdf60b-3b84-4643-89d5-6296f198e065",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795979928068
+      }
+    ],
+    "25. Checkpoint - Ensure all core functionality works": [
+      {
+        "executionId": "0bbdf60b-3b84-4643-89d5-6296f198e065",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795979928103
+      },
+      {
+        "executionId": "49157d57-0bb6-495b-ae0b-42df91167cb0",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795988888720
+      },
+      {
+        "executionId": "49157d57-0bb6-495b-ae0b-42df91167cb0",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795989051840
+      }
+    ],
+    "26. Implement app entry point and DI initialization": [
+      {
+        "executionId": "0bbdf60b-3b84-4643-89d5-6296f198e065",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795979928141
+      },
+      {
+        "executionId": "8dda0138-110b-4c43-84a8-6eafa584a5f7",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795987099278
+      }
+    ],
+    "27. Create README and project documentation": [
+      {
+        "executionId": "0bbdf60b-3b84-4643-89d5-6296f198e065",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795979928175
+      },
+      {
+        "executionId": "c35b9daa-fbe8-4938-b258-8206e5bfdae2",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795989262642
+      },
+      {
+        "executionId": "c35b9daa-fbe8-4938-b258-8206e5bfdae2",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795989442749
+      }
+    ],
+    "28. Add LICENSE and final project cleanup": [
+      {
+        "executionId": "0bbdf60b-3b84-4643-89d5-6296f198e065",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795979928208
+      },
+      {
+        "executionId": "4c55314c-5359-4987-8f05-395526f6c9a5",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795989977297
+      },
+      {
+        "executionId": "4c55314c-5359-4987-8f05-395526f6c9a5",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795990385561
+      }
+    ],
+    "29. Final checkpoint - Build and test on target platforms": [
+      {
+        "executionId": "0bbdf60b-3b84-4643-89d5-6296f198e065",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795979928252
+      }
+    ],
+    "7. Implement SycoreGuardAdapter (sycore_guard wrapper)": [
+      {
+        "executionId": "a8c66216-14dc-4a52-a2f1-7e588fd43531",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795982549120
+      },
+      {
+        "executionId": "a8c66216-14dc-4a52-a2f1-7e588fd43531",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795983290494
+      }
+    ],
+    "8. Implement SyCoreVaultAdapter (sycore_client + sycore_core wrapper)": [
+      {
+        "executionId": "a8c66216-14dc-4a52-a2f1-7e588fd43531",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795983290940
+      }
+    ],
+    "9. Implement LocalFallbackGuardAdapter (fallback privacy guard)": [
+      {
+        "executionId": "a8c66216-14dc-4a52-a2f1-7e588fd43531",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795983291193
+      }
+    ],
+    "11. Implement core use cases": [
+      {
+        "executionId": "b3533a6e-b6b9-4a29-904b-cc5af3482534",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795984179541
+      },
+      {
+        "executionId": "b3533a6e-b6b9-4a29-904b-cc5af3482534",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795985081667
+      }
+    ],
+    "15. Implement Evening Tab (Dialogue Interface)": [
+      {
+        "executionId": "f26fb224-d786-4491-b081-5f52914f5f21",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795986253390
+      }
+    ],
+    "16. Implement Steps Tab (Discovered Habits)": [
+      {
+        "executionId": "f26fb224-d786-4491-b081-5f52914f5f21",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795986253458
+      }
+    ],
+    "17. Implement Privacy Shield Tab (Data Journey Inspector)": [
+      {
+        "executionId": "f26fb224-d786-4491-b081-5f52914f5f21",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795986253618
+      }
+    ],
+    "21. Implement crisis detection UI flow": [
+      {
+        "executionId": "8dda0138-110b-4c43-84a8-6eafa584a5f7",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1795987099205
+      }
+    ]
+  }
+}

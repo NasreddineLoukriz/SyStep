@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "analyze-on-agent-stop",
+      "trigger": "Stop",
+      "action": {
+        "type": "command",
+        "command": "flutter analyze --fatal-infos --no-pub"
+      },
+      "description": "Run flutter analyze --fatal-infos when the agent stops, so a broken edit is caught before the next task. No auto-fix, no auto-commit.",
+      "timeout": 120,
+      "enabled": true
+    }
+  ]
+}

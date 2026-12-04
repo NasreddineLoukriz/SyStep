@@ -19,6 +19,14 @@ setup. The demo runs the local dialogue engine and an encrypted local vault in
 the browser; nothing is sent to a model. Source is MIT:
 https://github.com/NasreddineLoukriz/SyStep
 
+## Download
+
+- **Linux** — [`SyStep-linux-x64-v1.0.0.tar.gz`](https://github.com/NasreddineLoukriz/SyStep/releases/download/v1.0.0/SyStep-linux-x64-v1.0.0.tar.gz): extract and run `./bundle/systep`.
+
+- **Android** — [`SyStep-android-arm64-v1.0.0.apk`](https://github.com/NasreddineLoukriz/SyStep/releases/download/v1.0.0/SyStep-android-arm64-v1.0.0.apk): allow "install unknown apps", then open the APK. Debug-signed; not a store build.
+
+- Checksums: [`SHA256SUMS`](https://github.com/NasreddineLoukriz/SyStep/releases/download/v1.0.0/SHA256SUMS).
+
 ## Privacy and transparent cloud handoff
 
 Reflection can be personal. Privacy in SyStep supports honest reflection; it is not the product's headline and it is not a promise of perfect detection.

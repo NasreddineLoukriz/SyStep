@@ -12,13 +12,15 @@ import 'package:sycore_guard/sycore_guard.dart';
 import 'package:systep/src/core/infrastructure/config/settings_repository.dart';
 import 'package:systep/src/core/infrastructure/config/settings_store.dart';
 import 'package:systep/src/core/design_system/index.dart';
+import 'package:systep/src/features/dialogue/logic/session_recorder.dart';
+
+import 'helpers/app_test_dependencies.dart';
+import 'helpers/fakes.dart';
 
 Widget _app(SettingsCubit cubit) => AdaptiveScreenUtil(
-      builder: (context) => BlocProvider<SettingsCubit>.value(
-        value: cubit,
-        child: const MyApp(),
-      ),
-    );
+  builder: (context) =>
+      BlocProvider<SettingsCubit>.value(value: cubit, child: const MyApp()),
+);
 
 Future<void> pumpApp(WidgetTester tester, SettingsCubit cubit) async {
   tester.view.reset();
@@ -64,6 +66,8 @@ class _FakeDecimaController implements DecimaController {
 
 void main() {
   late MemorySettingsStore store;
+  late MemoryEncryptedStorage storage;
+  late SessionRecorder recorder;
   late SettingsCubit cubit;
   late _FakeDecimaController decima;
 
@@ -71,7 +75,15 @@ void main() {
     await getIt.reset();
     store = MemorySettingsStore();
     final repo = SettingsRepository(store, envLookup: (_) => null);
-    getIt.registerSingleton<SettingsRepository>(repo);
+    storage = MemoryEncryptedStorage();
+    recorder = SessionRecorder(() => storage);
+    getIt
+      ..registerSingleton<SettingsRepository>(repo)
+      ..registerSingleton<SessionRecorder>(recorder);
+    registerAppFeatureDependencies(
+      encryptedStorage: storage,
+      recorder: recorder,
+    );
     decima = _FakeDecimaController();
     getIt.registerSingleton<DecimaController>(decima);
     cubit = SettingsCubit(repo);
@@ -98,8 +110,9 @@ void main() {
     );
   });
 
-  testWidgets('AppBootstrap shows an AppBar with the three controls',
-      (tester) async {
+  testWidgets('AppBootstrap shows an AppBar with the three controls', (
+    tester,
+  ) async {
     await pumpApp(tester, cubit);
 
     expect(find.byType(AppBar), findsOneWidget);
@@ -117,8 +130,9 @@ void main() {
     );
   });
 
-  testWidgets('language toggle switches locale and persists it',
-      (tester) async {
+  testWidgets('language toggle switches locale and persists it', (
+    tester,
+  ) async {
     await pumpApp(tester, cubit);
 
     await tester.tap(find.byTooltip('تبديل اللغة (EN)'));
@@ -133,15 +147,16 @@ void main() {
 
     await tester.tap(find.text('Patterns'));
     await tester.pumpAndSettle();
-    expect(find.text('Your gentle patterns 👣'), findsOneWidget);
+    expect(find.text('Your observations'), findsOneWidget);
 
     await tester.tap(find.text('Privacy'));
     await tester.pumpAndSettle();
     expect(find.text('Privacy Shield 🛡️'), findsOneWidget);
   });
 
-  testWidgets('theme toggle switches to dark mode and persists it',
-      (tester) async {
+  testWidgets('theme toggle switches to dark mode and persists it', (
+    tester,
+  ) async {
     await pumpApp(tester, cubit);
 
     await tester.tap(find.byIcon(Icons.dark_mode_rounded));
@@ -153,8 +168,9 @@ void main() {
     expect(find.byIcon(Icons.light_mode_rounded), findsOneWidget);
   });
 
-  testWidgets('accessibility palette updates the active theme immediately',
-      (tester) async {
+  testWidgets('accessibility palette updates the active theme immediately', (
+    tester,
+  ) async {
     await pumpApp(tester, cubit);
     final context = tester.element(find.byType(AppBootstrap));
     expect(AppColors.of(context).primary, const Color(0xFF6BB3D6));
@@ -171,27 +187,33 @@ void main() {
     expect(store.read('color_profile'), 'color_vision_friendly');
   });
 
-  testWidgets('Settings exposes optional Decima download and its performance note',
-      (tester) async {
-    await pumpApp(tester, cubit);
+  testWidgets(
+    'Settings exposes optional Decima download and its performance note',
+    (tester) async {
+      await pumpApp(tester, cubit);
 
-    await tester.tap(find.byIcon(Icons.settings_rounded));
-    await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Icons.settings_rounded));
+      await tester.pumpAndSettle();
 
-    expect(find.text('تعزيز الحجب بنموذج Decima'), findsOneWidget);
-    expect(find.textContaining('945 MB'), findsOneWidget);
-    expect(find.textContaining('Android وLinux فقط'), findsOneWidget);
+      expect(find.text('تعزيز الحجب بنموذج Decima'), findsOneWidget);
+      expect(find.textContaining('945 MB'), findsOneWidget);
+      expect(find.textContaining('Android وLinux فقط'), findsOneWidget);
 
-    final decimaSwitch = find.byType(Switch).last;
-    await tester.ensureVisible(decimaSwitch);
-    await tester.tap(decimaSwitch);
-    await tester.pumpAndSettle();
+      final decimaSwitch = find.byType(Switch).last;
+      await tester.ensureVisible(decimaSwitch);
+      await tester.tap(decimaSwitch);
+      await tester.pumpAndSettle();
 
-    expect(find.text('تنزيل النموذج وتفعيله (~182 MB)', skipOffstage: false), findsOneWidget);
-  });
+      expect(
+        find.text('تنزيل النموذج وتفعيله (~182 MB)', skipOffstage: false),
+        findsOneWidget,
+      );
+    },
+  );
 
-  testWidgets('Settings reports when no Gemini key has been entered',
-      (tester) async {
+  testWidgets('Settings reports when no Gemini key has been entered', (
+    tester,
+  ) async {
     await pumpApp(tester, cubit);
 
     await tester.tap(find.byIcon(Icons.settings_rounded));
@@ -202,8 +224,9 @@ void main() {
     expect(find.text('لم يُحفظ مفتاح بعد.'), findsWidgets);
   });
 
-  testWidgets('settings dialog opens and rejects an invalid URL',
-      (tester) async {
+  testWidgets('settings dialog opens and rejects an invalid URL', (
+    tester,
+  ) async {
     await pumpApp(tester, cubit);
 
     await tester.tap(find.byIcon(Icons.settings_rounded));

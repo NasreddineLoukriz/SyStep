@@ -13,6 +13,7 @@ import 'package:systep/src/features/dialogue/logic/dialogue_pipeline.dart';
 import 'package:systep/src/core/widgets/cloud_handoff_card.dart';
 import 'package:systep/src/features/dialogue/logic/session_recorder.dart';
 
+import 'helpers/app_test_dependencies.dart';
 import 'helpers/fakes.dart';
 
 /// UI-level check of the whole flow with the REAL local guard:
@@ -37,7 +38,10 @@ void main() {
     engine = RecordingEngine(replyText: reply, metadata: metadata);
     recorder = SessionRecorder(() => getIt<EncryptedStoragePort>());
 
-    final repo = SettingsRepository(MemorySettingsStore(), envLookup: (_) => null);
+    final repo = SettingsRepository(
+      MemorySettingsStore(),
+      envLookup: (_) => null,
+    );
     getIt
       ..registerSingleton<SettingsRepository>(repo)
       ..registerSingleton<EncryptedStoragePort>(storage)
@@ -49,6 +53,10 @@ void main() {
           recorder: recorder,
         ),
       );
+    registerAppFeatureDependencies(
+      encryptedStorage: storage,
+      recorder: recorder,
+    );
     cubit = SettingsCubit(repo);
     addTearDown(() async {
       await cubit.close();
@@ -73,8 +81,9 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('the engine never sees the number; the reply shows it restored',
-      (tester) async {
+  testWidgets('the engine never sees the number; the reply shows it restored', (
+    tester,
+  ) async {
     await pumpApp(tester, reply: 'اتصل بـ [CONTACT_1] غدًا');
 
     await sendMessage(tester, 'رقمي 0550123456');
@@ -90,14 +99,18 @@ void main() {
     expect(find.textContaining('[CONTACT_1]'), findsNothing);
   });
 
-  testWidgets('shows only the redacted cloud handoff in an expandable card',
-      (tester) async {
+  testWidgets('shows only the redacted cloud handoff in an expandable card', (
+    tester,
+  ) async {
     await pumpApp(tester);
 
     await sendMessage(tester, 'رقمي 0550123456');
 
     expect(find.text('عرض ما أُرسل إلى Gemini'), findsOneWidget);
-    expect(find.text('رقمي 0550123456'), findsOneWidget); // local user bubble only
+    expect(
+      find.text('رقمي 0550123456'),
+      findsOneWidget,
+    ); // local user bubble only
 
     await tester.tap(find.text('عرض ما أُرسل إلى Gemini'));
     await tester.pumpAndSettle();
@@ -105,7 +118,10 @@ void main() {
     expect(find.text('النص المحجوب الذي استلمه Gemini:'), findsOneWidget);
     final handoff = find.byType(CloudHandoffCard);
     expect(
-      find.descendant(of: handoff, matching: find.textContaining('[CONTACT_1]')),
+      find.descendant(
+        of: handoff,
+        matching: find.textContaining('[CONTACT_1]'),
+      ),
       findsOneWidget,
     );
     expect(
@@ -114,28 +130,34 @@ void main() {
     );
   });
 
-  testWidgets('the session is saved encrypted and shown in the Privacy Shield',
-      (tester) async {
-    await pumpApp(tester);
+  testWidgets(
+    'the session is saved encrypted and shown in the Privacy Shield',
+    (tester) async {
+      await pumpApp(tester);
 
-    await sendMessage(tester, 'رقمي 0550123456');
-    expect(storage.data.keys.where((k) => k.startsWith('session_')), hasLength(1));
+      await sendMessage(tester, 'رقمي 0550123456');
+      expect(
+        storage.data.keys.where((k) => k.startsWith('session_')),
+        hasLength(1),
+      );
 
-    await tester.tap(find.text('خصوصية'));
-    await tester.pumpAndSettle();
+      await tester.tap(find.text('خصوصية'));
+      await tester.pumpAndSettle();
 
-    expect(find.text('آخر تأمل حقيقي'), findsOneWidget);
-    expect(find.text('جلسة من جهازك، معروضة بشفافية.'), findsOneWidget);
-    // Original (local) and redacted versions are both visible.
-    expect(find.textContaining('0550123456'), findsOneWidget);
-    expect(find.textContaining('[CONTACT_1]'), findsWidgets);
-    // The storage here is not SyCore, so the label must not claim AES-GCM.
-    expect(find.textContaining('AES-256-GCM Local Vault'), findsOneWidget);
-    expect(tester.takeException(), isNull);
-  });
+      expect(find.text('آخر تأمل حقيقي'), findsOneWidget);
+      expect(find.text('جلسة من جهازك، معروضة بشفافية.'), findsOneWidget);
+      // Original (local) and redacted versions are both visible.
+      expect(find.textContaining('0550123456'), findsOneWidget);
+      expect(find.textContaining('[CONTACT_1]'), findsWidgets);
+      // The storage here is not SyCore, so the label must not claim AES-GCM.
+      expect(find.textContaining('AES-256-GCM Local Vault'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 
-  testWidgets('the Privacy Shield explains how to get a real session',
-      (tester) async {
+  testWidgets('the Privacy Shield explains how to get a real session', (
+    tester,
+  ) async {
     await pumpApp(tester);
 
     await tester.tap(find.text('خصوصية'));
@@ -146,24 +168,30 @@ void main() {
     expect(find.text('جلسة من جهازك، معروضة بشفافية.'), findsNothing);
   });
 
-  testWidgets('a failing storage shows a notice but keeps the reply',
-      (tester) async {
+  testWidgets('a failing storage shows a notice but keeps the reply', (
+    tester,
+  ) async {
     await pumpApp(tester, reply: 'ما زلت هنا');
     storage.failWrites = true;
 
     await sendMessage(tester, 'رقمي 0550123456');
 
     expect(find.text('ما زلت هنا'), findsOneWidget);
-    expect(find.text('تعذّر حفظ هذه الجلسة في التخزين المشفّر'), findsOneWidget);
+    expect(
+      find.text('تعذّر حفظ هذه الجلسة في التخزين المشفّر'),
+      findsOneWidget,
+    );
   });
 
-  testWidgets('a crisis phrase gets a local notice and never reaches the engine',
-      (tester) async {
-    await pumpApp(tester);
+  testWidgets(
+    'a crisis phrase gets a local notice and never reaches the engine',
+    (tester) async {
+      await pumpApp(tester);
 
-    await sendMessage(tester, 'أفكر في الانتحار');
+      await sendMessage(tester, 'أفكر في الانتحار');
 
-    expect(engine.receivedMessages, isEmpty);
-    expect(find.text(DialoguePipeline.crisisNotice), findsOneWidget);
-  });
+      expect(engine.receivedMessages, isEmpty);
+      expect(find.text(DialoguePipeline.crisisNotice), findsOneWidget);
+    },
+  );
 }

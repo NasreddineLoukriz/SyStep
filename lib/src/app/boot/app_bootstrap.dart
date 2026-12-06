@@ -24,12 +24,6 @@ class AppBootstrap extends StatefulWidget {
 class _AppBootstrapState extends State<AppBootstrap> {
   int _currentTab = 0;
 
-  static const _pages = <Widget>[
-    EveningTabScreen(),
-    StepsTabScreen(),
-    PrivacyShieldTabScreen(),
-  ];
-
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -54,7 +48,11 @@ class _AppBootstrapState extends State<AppBootstrap> {
       currentIndex: _currentTab,
       onSelected: (index) => setState(() => _currentTab = index),
       destinations: destinations,
-      pages: _pages,
+      pages: [
+        const EveningTabScreen(),
+        const StepsTabScreen(),
+        PrivacyShieldTabScreen(isActive: _currentTab == 2),
+      ],
       appBar: const _SyStepAppBar(),
     );
   }
@@ -82,16 +80,25 @@ class _SyStepAppBar extends StatelessWidget implements PreferredSizeWidget {
       // reachable on a 320px phone without overflowing the toolbar.
       title: const Text(
         'SyStep',
-        style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, letterSpacing: 0.3),
+        style: TextStyle(
+          fontSize: 18,
+          fontWeight: FontWeight.w700,
+          letterSpacing: 0.3,
+        ),
       ),
       actions: [
         IconButton(
-          tooltip: l10n.text('navigation.language', values: {'target': targetLanguage}),
+          tooltip: l10n.text(
+            'navigation.language',
+            values: {'target': targetLanguage},
+          ),
           icon: const Icon(Icons.translate_rounded),
           onPressed: cubit.toggleLanguage,
         ),
         IconButton(
-          tooltip: isDark ? l10n.text('navigation.light') : l10n.text('navigation.dark'),
+          tooltip: isDark
+              ? l10n.text('navigation.light')
+              : l10n.text('navigation.dark'),
           icon: Icon(
             isDark ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
           ),

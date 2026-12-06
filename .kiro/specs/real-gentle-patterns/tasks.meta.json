@@ -1,0 +1,479 @@
+{
+  "pbtResults": {
+    "2.2 Write the executable property test for evaluator provenance in `test/core/infrastructure/adapters/local_habit_detection_provenance_property_test.dart`.": {
+      "status": "passed",
+      "lastRunTimestamp": 1796509439222
+    },
+    "2.3 Write the executable property test for below-threshold groups in `test/core/infrastructure/adapters/local_habit_detection_nonqualifying_property_test.dart`.": {
+      "status": "passed",
+      "lastRunTimestamp": 1796550208028
+    },
+    "3.4 Write the executable review-state property test in `test/features/habits/logic/action_review_extraction_property_test.dart`.": {
+      "status": "passed",
+      "lastRunTimestamp": 1796550374805
+    },
+    "3.6 Write the executable retry-idempotence property test in `test/features/habits/logic/action_review_idempotence_property_test.dart`.": {
+      "status": "passed",
+      "lastRunTimestamp": 1796550382947
+    },
+    "3.5 Write the executable accepted-subset property test in `test/features/habits/logic/action_review_confirmation_property_test.dart`.": {
+      "status": "passed",
+      "lastRunTimestamp": 1796550392581
+    },
+    "5.4 Write the executable hidden-pattern visibility property test in `test/features/habits/logic/gentle_patterns_visibility_property_test.dart`.": {
+      "status": "passed",
+      "lastRunTimestamp": 1796550572905
+    },
+    "6.2 Write the executable provenance-removal property test in `test/core/infrastructure/adapters/local_habit_detection_removal_property_test.dart`.": {
+      "status": "passed",
+      "lastRunTimestamp": 1796550848194
+    }
+  },
+  "executionHistory": {
+    "1.1 Add `ExtractedAction`, `ActionRecord`, `GentlePattern`, and hidden-pattern-state representations under `lib/src/core/domain/entities/`; expand `HabitDetectionPort` in `lib/src/core/domain/ports/habit_detection_port.dart` with extraction, accepted-action persistence, pattern detection, reflection removal, and hide/restore operations.": [
+      {
+        "executionId": "662c6fbd-103e-4ef1-ba26-dd72a1fabcbb",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796485766580
+      },
+      {
+        "executionId": "662c6fbd-103e-4ef1-ba26-dd72a1fabcbb",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796485775716
+      },
+      {
+        "executionId": "662c6fbd-103e-4ef1-ba26-dd72a1fabcbb",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796485950380
+      }
+    ],
+    "2.1 Replace the legacy sample-oriented behavior in `lib/src/core/infrastructure/adapters/local_habit_detection.dart` with `LocalHabitDetection` support for local extraction, idempotent accepted-action writes, seven-day evaluation, removal by reflection ID, and hidden-state persistence.": [
+      {
+        "executionId": "662c6fbd-103e-4ef1-ba26-dd72a1fabcbb",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796485766679
+      },
+      {
+        "executionId": "662c6fbd-103e-4ef1-ba26-dd72a1fabcbb",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796485964647
+      },
+      {
+        "executionId": "662c6fbd-103e-4ef1-ba26-dd72a1fabcbb",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796486185814
+      },
+      {
+        "executionId": "e20b5cfc-8ec5-4e0a-9003-4387c6c4b4a6",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796486482587
+      },
+      {
+        "executionId": "e20b5cfc-8ec5-4e0a-9003-4387c6c4b4a6",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796486578003
+      }
+    ],
+    "3.1 Extend `lib/src/features/dialogue/logic/session_recorder.dart` and `lib/src/features/dialogue/logic/dialogue_pipeline.dart` so a successfully recorded `PipelineReply` exposes only its encrypted session ID and recorded time as optional provenance.": [
+      {
+        "executionId": "662c6fbd-103e-4ef1-ba26-dd72a1fabcbb",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796485766751
+      },
+      {
+        "executionId": "662c6fbd-103e-4ef1-ba26-dd72a1fabcbb",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796485964693
+      },
+      {
+        "executionId": "662c6fbd-103e-4ef1-ba26-dd72a1fabcbb",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796486186030
+      }
+    ],
+    "3.2 Create the Freezed `ActionReviewCubit` and state files in `lib/src/features/habits/logic/cubit/`.": [
+      {
+        "executionId": "662c6fbd-103e-4ef1-ba26-dd72a1fabcbb",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796485766833
+      },
+      {
+        "executionId": "e20b5cfc-8ec5-4e0a-9003-4387c6c4b4a6",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796486588140
+      },
+      {
+        "executionId": "e20b5cfc-8ec5-4e0a-9003-4387c6c4b4a6",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796486809452
+      }
+    ],
+    "3.3 Add `ActionReviewSheet` under `lib/src/features/habits/presentation/widgets/` and integrate it into `lib/src/features/dialogue/presentation/screens/evening_tab_screen.dart` after a successful recorded reflection.": [
+      {
+        "executionId": "662c6fbd-103e-4ef1-ba26-dd72a1fabcbb",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796485766867
+      },
+      {
+        "executionId": "e20b5cfc-8ec5-4e0a-9003-4387c6c4b4a6",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796486818823
+      },
+      {
+        "executionId": "e20b5cfc-8ec5-4e0a-9003-4387c6c4b4a6",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796487180677
+      }
+    ],
+    "4. Checkpoint - Ensure all tests pass, ask the user if questions arise.": [
+      {
+        "executionId": "662c6fbd-103e-4ef1-ba26-dd72a1fabcbb",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796485766905
+      },
+      {
+        "executionId": "e20b5cfc-8ec5-4e0a-9003-4387c6c4b4a6",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796487192412
+      },
+      {
+        "executionId": "e20b5cfc-8ec5-4e0a-9003-4387c6c4b4a6",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796487284585
+      }
+    ],
+    "5.1 Create `GentlePatternsCubit` and its state under `lib/src/features/habits/logic/cubit/`; update `lib/src/core/infrastructure/config/service_locator.dart` to construct `LocalHabitDetection` with `EncryptedStoragePort` and inject the port into both pattern cubits.": [
+      {
+        "executionId": "662c6fbd-103e-4ef1-ba26-dd72a1fabcbb",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796485766938
+      },
+      {
+        "executionId": "e20b5cfc-8ec5-4e0a-9003-4387c6c4b4a6",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796487292977
+      },
+      {
+        "executionId": "e20b5cfc-8ec5-4e0a-9003-4387c6c4b4a6",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796487957612
+      }
+    ],
+    "5.2 Add approved English and Arabic action-review, pattern, hidden-observation, empty, and retry copy to `assets/localization/en.json` and `assets/localization/ar.json`, then add the exact generated mirror entries in `lib/src/core/localization/app_localizations_data.dart`.": [
+      {
+        "executionId": "662c6fbd-103e-4ef1-ba26-dd72a1fabcbb",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796485766969
+      },
+      {
+        "executionId": "e20b5cfc-8ec5-4e0a-9003-4387c6c4b4a6",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796487293157
+      },
+      {
+        "executionId": "e20b5cfc-8ec5-4e0a-9003-4387c6c4b4a6",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796487957770
+      }
+    ],
+    "5.3 Migrate `lib/src/features/habits/presentation/screens/steps_tab_screen.dart` and its pattern-card widgets to consume `GentlePatternsCubit`.": [
+      {
+        "executionId": "662c6fbd-103e-4ef1-ba26-dd72a1fabcbb",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796485766997
+      },
+      {
+        "executionId": "2d08291c-a1fd-4131-9afc-8e9d00d85905",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796488679148
+      },
+      {
+        "executionId": "2d08291c-a1fd-4131-9afc-8e9d00d85905",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796489066034
+      }
+    ],
+    "6.1 Update the existing reflection-deletion owner to call `HabitDetectionPort.removeActionsForReflection(reflectionId)` after the reflection deletion is accepted, and refresh the gentle-pattern projection only after removal succeeds.": [
+      {
+        "executionId": "662c6fbd-103e-4ef1-ba26-dd72a1fabcbb",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796485767024
+      },
+      {
+        "executionId": "e20b5cfc-8ec5-4e0a-9003-4387c6c4b4a6",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796487293265
+      }
+    ],
+    "8. Final checkpoint - Ensure all tests pass, ask the user if questions arise.": [
+      {
+        "executionId": "662c6fbd-103e-4ef1-ba26-dd72a1fabcbb",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796485767053
+      },
+      {
+        "executionId": "b66242bb-c9b8-477d-bb4d-eefc82f8169c",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796498676644
+      },
+      {
+        "executionId": "b66242bb-c9b8-477d-bb4d-eefc82f8169c",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796499255443
+      }
+    ],
+    "1. Establish the versioned gentle-pattern domain contract and test support.": [
+      {
+        "executionId": "662c6fbd-103e-4ef1-ba26-dd72a1fabcbb",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796485950413
+      }
+    ],
+    "2. Implement local extraction, encrypted provenance storage, and deterministic pattern evaluation.": [
+      {
+        "executionId": "662c6fbd-103e-4ef1-ba26-dd72a1fabcbb",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796486185850
+      }
+    ],
+    "3. Add post-reflection action review without changing the privacy pipeline’s external handoff.": [
+      {
+        "executionId": "e20b5cfc-8ec5-4e0a-9003-4387c6c4b4a6",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796487180706
+      }
+    ],
+    "6.1 Update the successful reflection-deletion flow to call `HabitDetectionPort.removeActionsForReflection(acceptedReflectionId)` after the persisted reflection/session deletion succeeds, and refresh the gentle-pattern projection only after action-provenance removal succeeds.": [
+      {
+        "executionId": "18c1793a-d7f1-4217-b89f-eb5132acf3ac",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796488478059
+      },
+      {
+        "executionId": "2d08291c-a1fd-4131-9afc-8e9d00d85905",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796488664215
+      },
+      {
+        "executionId": "496bb8dc-198e-4a8e-bcf4-8dfe217e1fbb",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796498062889
+      },
+      {
+        "executionId": "496bb8dc-198e-4a8e-bcf4-8dfe217e1fbb",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796498354316
+      }
+    ],
+    "6.0 Add a confirmed local encrypted reflection-deletion capability.": [
+      {
+        "executionId": "2d08291c-a1fd-4131-9afc-8e9d00d85905",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796488664184
+      },
+      {
+        "executionId": "2d08291c-a1fd-4131-9afc-8e9d00d85905",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796488679393
+      },
+      {
+        "executionId": "2d08291c-a1fd-4131-9afc-8e9d00d85905",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796489066252
+      }
+    ],
+    "5. Replace sample Steps cards with displayable local gentle patterns.": [
+      {
+        "executionId": "2d08291c-a1fd-4131-9afc-8e9d00d85905",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796489066068
+      }
+    ],
+    "6. Connect reflection deletion to provenance removal and fresh evaluation.": [
+      {
+        "executionId": "496bb8dc-198e-4a8e-bcf4-8dfe217e1fbb",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796498354352
+      }
+    ],
+    "1.2 Add a Dart property-testing dependency compatible with Flutter 3.50.1/Dart 3.14 and extend `test/helpers/fakes.dart` with configurable `HabitDetectionPort` and encrypted-storage fakes.": [
+      {
+        "executionId": "696ec61a-0333-4ce8-b160-cd8e36dbb4f1",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796507126308
+      },
+      {
+        "executionId": "696ec61a-0333-4ce8-b160-cd8e36dbb4f1",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796508192608
+      }
+    ],
+    "2.2 Write the executable property test for evaluator provenance in `test/core/infrastructure/adapters/local_habit_detection_provenance_property_test.dart`.": [
+      {
+        "executionId": "696ec61a-0333-4ce8-b160-cd8e36dbb4f1",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796508206728
+      },
+      {
+        "executionId": "696ec61a-0333-4ce8-b160-cd8e36dbb4f1",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796509959526
+      }
+    ],
+    "2.3 Write the executable property test for below-threshold groups in `test/core/infrastructure/adapters/local_habit_detection_nonqualifying_property_test.dart`.": [
+      {
+        "executionId": "696ec61a-0333-4ce8-b160-cd8e36dbb4f1",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796508207004
+      },
+      {
+        "executionId": "696ec61a-0333-4ce8-b160-cd8e36dbb4f1",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796509959729
+      },
+      {
+        "executionId": "805a1f82-7bc7-4f3d-9f49-28b08cebbab6",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796550122197
+      },
+      {
+        "executionId": "805a1f82-7bc7-4f3d-9f49-28b08cebbab6",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796550255906
+      }
+    ],
+    "3.4 Write the executable review-state property test in `test/features/habits/logic/action_review_extraction_property_test.dart`.": [
+      {
+        "executionId": "805a1f82-7bc7-4f3d-9f49-28b08cebbab6",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796550266519
+      },
+      {
+        "executionId": "805a1f82-7bc7-4f3d-9f49-28b08cebbab6",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796550459797
+      }
+    ],
+    "3.5 Write the executable accepted-subset property test in `test/features/habits/logic/action_review_confirmation_property_test.dart`.": [
+      {
+        "executionId": "805a1f82-7bc7-4f3d-9f49-28b08cebbab6",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796550266755
+      },
+      {
+        "executionId": "805a1f82-7bc7-4f3d-9f49-28b08cebbab6",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796550460034
+      }
+    ],
+    "3.6 Write the executable retry-idempotence property test in `test/features/habits/logic/action_review_idempotence_property_test.dart`.": [
+      {
+        "executionId": "805a1f82-7bc7-4f3d-9f49-28b08cebbab6",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796550266800
+      },
+      {
+        "executionId": "805a1f82-7bc7-4f3d-9f49-28b08cebbab6",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796550460112
+      }
+    ],
+    "5.4 Write the executable hidden-pattern visibility property test in `test/features/habits/logic/gentle_patterns_visibility_property_test.dart`.": [
+      {
+        "executionId": "805a1f82-7bc7-4f3d-9f49-28b08cebbab6",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796550474760
+      },
+      {
+        "executionId": "805a1f82-7bc7-4f3d-9f49-28b08cebbab6",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796550713972
+      }
+    ],
+    "6.2 Write the executable provenance-removal property test in `test/core/infrastructure/adapters/local_habit_detection_removal_property_test.dart`.": [
+      {
+        "executionId": "805a1f82-7bc7-4f3d-9f49-28b08cebbab6",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796550724273
+      },
+      {
+        "executionId": "805a1f82-7bc7-4f3d-9f49-28b08cebbab6",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796550870950
+      }
+    ],
+    "7.1 Add widget and localization tests for `ActionReviewSheet` and `StepsTabScreen` under `test/features/habits/`.": [
+      {
+        "executionId": "805a1f82-7bc7-4f3d-9f49-28b08cebbab6",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796550886120
+      },
+      {
+        "executionId": "805a1f82-7bc7-4f3d-9f49-28b08cebbab6",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796551117323
+      },
+      {
+        "executionId": "7505ed63-a446-4296-8140-bb97eb24ecbf",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796551225860
+      },
+      {
+        "executionId": "7505ed63-a446-4296-8140-bb97eb24ecbf",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796551547489
+      }
+    ],
+    "7.2 Add local-adapter integration tests under `test/core/infrastructure/adapters/` for encrypted hidden-state restoration and no-network operation.": [
+      {
+        "executionId": "805a1f82-7bc7-4f3d-9f49-28b08cebbab6",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796550886163
+      },
+      {
+        "executionId": "805a1f82-7bc7-4f3d-9f49-28b08cebbab6",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796551117395
+      },
+      {
+        "executionId": "e9f22153-ce0b-4928-87ae-de2e8e54ab3a",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796551732615
+      },
+      {
+        "executionId": "e9f22153-ce0b-4928-87ae-de2e8e54ab3a",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796551929874
+      }
+    ],
+    "7.3 Extend `test/features/dialogue/dialogue_pipeline_test.dart` with v1.0.0 regression cases covering redaction-before-engine, Privacy Shield/session recording, and local action extraction input.": [
+      {
+        "executionId": "805a1f82-7bc7-4f3d-9f49-28b08cebbab6",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796550886234
+      },
+      {
+        "executionId": "805a1f82-7bc7-4f3d-9f49-28b08cebbab6",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796551117473
+      },
+      {
+        "executionId": "e9f22153-ce0b-4928-87ae-de2e8e54ab3a",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796551945293
+      },
+      {
+        "executionId": "e9f22153-ce0b-4928-87ae-de2e8e54ab3a",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796552052761
+      }
+    ],
+    "7. Add focused widget and integration regression coverage for the approved feature boundaries.": [
+      {
+        "executionId": "7505ed63-a446-4296-8140-bb97eb24ecbf",
+        "chatSessionId": "sess_53b68d0b-58a1-4a95-adc0-a06f262b2dac",
+        "timestamp": 1796551547527
+      }
+    ]
+  }
+}

@@ -189,15 +189,25 @@
       "ابتسمت لشخص في طريقي"
     ]
   },
+  "action_review": {
+    "title": "هل تريد الاحتفاظ بفعل صغير؟",
+    "intro": "اختر ما تريد الاحتفاظ به مع هذا التأمل.",
+    "selected": "احتفظ بهذا",
+    "unselected": "اترك هذا",
+    "confirm": "احفظ ما اخترته",
+    "saving": "جارٍ حفظ ما اخترته…",
+    "error": "لم يُحفظ هذا. يمكنك المحاولة مجدداً.",
+    "retry": "حاول مجدداً"
+  },
   "patterns": {
-    "title": "أنماطك اللطيفة 👣",
-    "subtitle": "أفعال صغيرة يبدو أنك تعود إليها عندما تكون على طبيعتك.",
+    "title": "ملاحظاتك",
+    "subtitle": "عرض هادئ لما اخترت الاحتفاظ به.",
     "recent": "الأحدث",
     "frequent": "الأكثر تكراراً",
     "present": "تظهر الآن",
     "all": "كل الأنماط",
-    "empty_title": "لا توجد أنماط لطيفة بعد",
-    "empty_body": "شارك لحظاتك الصغيرة في تبويب المساء.\nمع الوقت ستظهر هنا الأفعال التي تتكرر بلطف في يومك.",
+    "empty_title": "لا توجد ملاحظة بعد",
+    "empty_body": "عندما تحتفظ بفعل، قد يظهر هنا.",
     "delete_title": "حذف النمط",
     "delete_confirm": "هل تريد حذف \"{name}\"؟",
     "deleted": "تم حذف النمط",
@@ -223,7 +233,15 @@
     "sample_story_impact": "تمنح نهاية اليوم إيقاعاً ألطف.",
     "view": "عرض التفاصيل",
     "hide": "إخفاء النمط",
-    "hidden": "تم إخفاء النمط"
+    "hidden": "تم إخفاء النمط",
+    "gentlePatternObservation": "تفسح مجالاً لفعل صغير من العناية.",
+    "hide_observation": "أخفِ هذه الملاحظة",
+    "hidden_observation": "أخفيت هذه الملاحظة.",
+    "hidden_observations_title": "ملاحظات مخفية",
+    "hidden_observations_empty": "ليس لديك ملاحظات مخفية.",
+    "restore_observation": "أظهرها مجدداً",
+    "retry_message": "تحتاج هذه الصفحة إلى لحظة. يمكنك المحاولة مجدداً.",
+    "retry": "حاول مجدداً"
   },
   "navigation": {
     "evening": "مساء",
@@ -292,7 +310,16 @@
     "badge_local": "على جهازك فقط",
     "badge_safe": "نسخة محجوبة آمنة",
     "badge_storage": "AES-256-GCM مشفر",
-    "local_native": "خزنة محلية مشفرة (هذا الجهاز)"
+    "local_native": "خزنة محلية مشفرة (هذا الجهاز)",
+    "delete_reflection_action": "احذف هذا التأمل",
+    "delete_reflection_title": "هل تريد حذف هذا التأمل؟",
+    "delete_reflection_body": "سيُحذف هذا التأمل من التخزين المحلي المشفّر.",
+    "delete_reflection_cancel": "احتفظ به",
+    "delete_reflection_confirm": "احذف التأمل",
+    "delete_reflection_deleting": "جارٍ حذف هذا التأمل…",
+    "delete_reflection_error": "لا يزال هذا التأمل هنا. يمكنك المحاولة مجدداً.",
+    "delete_reflection_provenance_error": "حُذف تأملك، وما زال يلزم حذف نشاطه المحلي المرتبط. يمكنك المحاولة مجدداً.",
+    "delete_reflection_retry": "حاول مجدداً"
   },
   "common_extra": {
     "delete": "حذف",

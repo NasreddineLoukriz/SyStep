@@ -17,6 +17,8 @@ sealed class PipelineResult {
 ///   this one to the user. It must never be sent to the engine.
 /// - [redactedText]: the redacted user message that was sent to the engine.
 /// - [saved]: whether the exchange was stored through the encrypted storage.
+/// - [provenance]: the encrypted session's local ID and recorded time, present
+///   only after a successful encrypted save.
 class PipelineReply extends PipelineResult {
   const PipelineReply({
     required this.reply,
@@ -24,7 +26,11 @@ class PipelineReply extends PipelineResult {
     required this.displayText,
     required this.displayMetadata,
     required this.saved,
-  });
+    this.provenance,
+  }) : assert(
+         (saved && provenance != null) || (!saved && provenance == null),
+         'Only successfully saved replies may expose session provenance.',
+       );
 
   final DialogueMessage reply;
   final String redactedText;
@@ -34,6 +40,12 @@ class PipelineReply extends PipelineResult {
   /// only; the tokenized [reply] remains the conversation history source.
   final Map<String, dynamic> displayMetadata;
   final bool saved;
+
+  /// Local encrypted-session reference for post-reflection flows.
+  ///
+  /// It contains no raw, redacted, or reply content. A null value means the
+  /// encrypted save did not complete, so no dependent local flow may begin.
+  final SessionProvenance? provenance;
 }
 
 /// A crisis indicator was found locally. The engine was NOT called.
@@ -71,9 +83,9 @@ class DialoguePipeline {
     required PrivacyGuardPort guard,
     required DialogueEnginePort Function() engine,
     SessionRecorder? recorder,
-  })  : _guard = guard,
-        _engine = engine,
-        _recorder = recorder;
+  }) : _guard = guard,
+       _engine = engine,
+       _recorder = recorder;
 
   final PrivacyGuardPort _guard;
 
@@ -128,21 +140,27 @@ class DialoguePipeline {
     //    the reply with its tokens rather than losing it.
     var displayText = reply.content;
     try {
-      displayText =
-          await _guard.rehydrateSensitiveData(reply.content, redactionMap);
+      displayText = await _guard.rehydrateSensitiveData(
+        reply.content,
+        redactionMap,
+      );
     } catch (_) {
       // keep the tokenized reply
     }
 
     // Keep the companion UI sections readable too. The engine's original
     // metadata remains tokenized in [reply] for future cloud history.
-    final displayMetadata = Map<String, dynamic>.from(reply.metadata ?? const {});
+    final displayMetadata = Map<String, dynamic>.from(
+      reply.metadata ?? const {},
+    );
     for (final key in ['reflection', 'impact', 'question']) {
       final value = displayMetadata[key];
       if (value is String && value.isNotEmpty) {
         try {
-          displayMetadata[key] =
-              await _guard.rehydrateSensitiveData(value, redactionMap);
+          displayMetadata[key] = await _guard.rehydrateSensitiveData(
+            value,
+            redactionMap,
+          );
         } catch (_) {
           // Keep the tokenized section if local rehydration fails.
         }
@@ -166,18 +184,21 @@ class DialoguePipeline {
     // 5. Save the exchange encrypted. A storage failure must not lose the
     //    reply the user is waiting for.
     var saved = false;
+    SessionProvenance? provenance;
     final recorder = _recorder;
     if (recorder != null) {
       try {
-        await recorder.record(
+        final session = await recorder.record(
           original: rawText,
           redacted: redacted,
           replyRedacted: reply.content,
           reply: displayText,
         );
         saved = true;
+        provenance = session.provenance;
       } catch (_) {
-        // reported through PipelineReply.saved
+        // Reported through PipelineReply.saved. Without a completed encrypted
+        // record there is no stable provenance for a dependent local flow.
       }
     }
 
@@ -187,6 +208,7 @@ class DialoguePipeline {
       displayText: displayText,
       displayMetadata: displayMetadata,
       saved: saved,
+      provenance: provenance,
     );
   }
 }

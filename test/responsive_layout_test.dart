@@ -9,6 +9,10 @@ import 'package:systep/src/core/design_system/index.dart';
 import 'package:systep/src/core/infrastructure/config/service_locator.dart';
 import 'package:systep/src/core/infrastructure/config/settings_repository.dart';
 import 'package:systep/src/core/infrastructure/config/settings_store.dart';
+import 'package:systep/src/features/dialogue/logic/session_recorder.dart';
+
+import 'helpers/app_test_dependencies.dart';
+import 'helpers/fakes.dart';
 
 const _phone = Size(390, 844);
 const _tablet = Size(820, 1180);
@@ -29,7 +33,15 @@ Future<void> _pump(
     store ?? MemorySettingsStore(),
     envLookup: (_) => null,
   );
-  getIt.registerSingleton<SettingsRepository>(repo);
+  final encryptedStorage = MemoryEncryptedStorage();
+  final recorder = SessionRecorder(() => encryptedStorage);
+  getIt
+    ..registerSingleton<SettingsRepository>(repo)
+    ..registerSingleton<SessionRecorder>(recorder);
+  registerAppFeatureDependencies(
+    encryptedStorage: encryptedStorage,
+    recorder: recorder,
+  );
   final cubit = SettingsCubit(repo);
   addTearDown(() async {
     await cubit.close();
@@ -38,10 +50,8 @@ Future<void> _pump(
 
   await tester.pumpWidget(
     AdaptiveScreenUtil(
-      builder: (context) => BlocProvider<SettingsCubit>.value(
-        value: cubit,
-        child: const MyApp(),
-      ),
+      builder: (context) =>
+          BlocProvider<SettingsCubit>.value(value: cubit, child: const MyApp()),
     ),
   );
   await tester.pumpAndSettle();
@@ -54,8 +64,9 @@ Future<void> _openTab(WidgetTester tester, String label) async {
 
 void main() {
   group('navigation adapts to the screen width', () {
-    testWidgets('phone: bottom NavigationBar, 64px high, no rail',
-        (tester) async {
+    testWidgets('phone: bottom NavigationBar, 64px high, no rail', (
+      tester,
+    ) async {
       await _pump(tester, _phone);
 
       expect(find.byType(NavigationBar), findsOneWidget);
@@ -64,8 +75,9 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('tablet: NavigationRail (not extended), no bottom bar',
-        (tester) async {
+    testWidgets('tablet: NavigationRail (not extended), no bottom bar', (
+      tester,
+    ) async {
       await _pump(tester, _tablet);
 
       expect(find.byType(NavigationBar), findsNothing);
@@ -91,8 +103,7 @@ void main() {
       expect(find.byType(NavigationRail), findsOneWidget);
     });
 
-    testWidgets('resizing the window switches the layout live',
-        (tester) async {
+    testWidgets('resizing the window switches the layout live', (tester) async {
       await _pump(tester, _phone);
       expect(find.byType(NavigationBar), findsOneWidget);
 
@@ -107,12 +118,13 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('tapping a destination keeps the other tabs alive',
-        (tester) async {
+    testWidgets('tapping a destination keeps the other tabs alive', (
+      tester,
+    ) async {
       await _pump(tester, _phone);
       await tester.enterText(find.byType(TextField), 'مرحبا');
       await _openTab(tester, 'أنماط');
-      expect(find.text('أنماطك اللطيفة 👣'), findsOneWidget);
+      expect(find.text('ملاحظاتك'), findsOneWidget);
 
       await _openTab(tester, 'مساء');
       // The typed text survived the tab switch (IndexedStack keeps state).
@@ -121,8 +133,9 @@ void main() {
   });
 
   group('content width', () {
-    testWidgets('page content is limited to 820px on wide screens',
-        (tester) async {
+    testWidgets('page content is limited to 820px on wide screens', (
+      tester,
+    ) async {
       await _pump(tester, _wideDesktop);
 
       final box = tester.getSize(find.byType(IndexedStack).first);
@@ -174,8 +187,9 @@ void main() {
   });
 
   group('evening tab', () {
-    testWidgets('quick examples are chips in a Wrap, not tall buttons',
-        (tester) async {
+    testWidgets('quick examples are chips in a Wrap, not tall buttons', (
+      tester,
+    ) async {
       await _pump(tester, _phone);
 
       expect(find.byType(ActionChip), findsNWidgets(5));
@@ -188,8 +202,9 @@ void main() {
       );
     });
 
-    testWidgets('input bar is pinned at the bottom of the content',
-        (tester) async {
+    testWidgets('input bar is pinned at the bottom of the content', (
+      tester,
+    ) async {
       await _pump(tester, _phone);
 
       final input = tester.getRect(find.byType(TextField));
@@ -202,11 +217,11 @@ void main() {
       await _pump(tester, _phone);
 
       IconButton send() => tester.widget<IconButton>(
-            find.ancestor(
-              of: find.byIcon(Icons.send_rounded),
-              matching: find.byType(IconButton),
-            ),
-          );
+        find.ancestor(
+          of: find.byIcon(Icons.send_rounded),
+          matching: find.byType(IconButton),
+        ),
+      );
       expect(send().onPressed, isNull);
 
       await tester.enterText(find.byType(TextField), 'شربت ماء');
@@ -238,34 +253,41 @@ void main() {
   });
 
   group('gentle patterns journal', () {
-    testWidgets('phone: shows a calm journal header and pattern cards',
-        (tester) async {
+    testWidgets('phone: shows the calm empty observation state', (
+      tester,
+    ) async {
       await _pump(tester, _phone);
       await _openTab(tester, 'أنماط');
 
-      expect(find.text('أنماطك اللطيفة 👣'), findsOneWidget);
-      expect(find.textContaining('لحظات لطيفة لاحظناها'), findsOneWidget);
-      expect(find.byType(Card), findsAtLeastNWidgets(2));
+      expect(find.text('ملاحظاتك'), findsOneWidget);
+      expect(find.text('لا توجد ملاحظة بعد'), findsOneWidget);
+      expect(find.byType(Card), findsNothing);
     });
 
-    testWidgets('desktop: journal remains one calm reading column',
-        (tester) async {
-      await _pump(tester, _desktop);
-      await _openTab(tester, 'أنماط');
+    testWidgets(
+      'desktop: empty observation state remains one calm reading column',
+      (tester) async {
+        await _pump(tester, _desktop);
+        await _openTab(tester, 'أنماط');
 
-      final cards = find.byType(Card);
-      final first = tester.getRect(cards.at(0));
-      final second = tester.getRect(cards.at(1));
-      expect((first.left - second.left).abs(), lessThan(2));
-      expect(second.top, greaterThan(first.bottom - 1));
-    });
+        final heading = tester.getRect(find.text('لا توجد ملاحظة بعد'));
+        final body = tester.getRect(
+          find.text('عندما تحتفظ بفعل، قد يظهر هنا.'),
+        );
+        expect((heading.center.dx - body.center.dx).abs(), lessThan(2));
+        expect(body.top, greaterThan(heading.bottom - 1));
+      },
+    );
 
-    testWidgets('sort controls stay behind one compact action button',
-        (tester) async {
+    testWidgets('refresh and hidden-observation controls replace sorting', (
+      tester,
+    ) async {
       await _pump(tester, _phone);
       await _openTab(tester, 'أنماط');
 
-      expect(find.byIcon(Icons.tune_rounded), findsOneWidget);
+      expect(find.byIcon(Icons.refresh_rounded), findsOneWidget);
+      expect(find.byIcon(Icons.visibility_off_outlined), findsOneWidget);
+      expect(find.byIcon(Icons.tune_rounded), findsNothing);
       expect(find.byType(FilterChip), findsNothing);
     });
   });

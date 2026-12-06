@@ -3,6 +3,22 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:systep/src/core/domain/ports/encrypted_storage_port.dart';
 
+/// The non-sensitive reference to one encrypted local session.
+///
+/// This intentionally contains neither reflection nor reply text. Consumers
+/// can use it to associate other local records with an encrypted session
+/// without accessing the Privacy Shield snapshot.
+@immutable
+class SessionProvenance {
+  const SessionProvenance({required this.sessionId, required this.recordedAt});
+
+  /// ID of the encrypted session record.
+  final String sessionId;
+
+  /// Time at which the encrypted session was recorded.
+  final DateTime recordedAt;
+}
+
 /// One exchange as shown in the Privacy Shield:
 /// original text -> redacted text -> encrypted record.
 @immutable
@@ -36,6 +52,13 @@ class SessionSnapshot {
   final String encryptedText;
 
   final DateTime createdAt;
+
+  /// A reference suitable for associating local records with this session.
+  ///
+  /// The reference deliberately excludes every text field held by the Privacy
+  /// Shield snapshot.
+  SessionProvenance get provenance =>
+      SessionProvenance(sessionId: id, recordedAt: createdAt);
 }
 
 /// Saves each exchange through [EncryptedStoragePort] and exposes the latest
@@ -91,15 +114,32 @@ class SessionRecorder {
     return snapshot;
   }
 
+  /// Deletes one persisted encrypted session by its stable reflection ID.
+  ///
+  /// The returned ID is the exact accepted persisted ID. Callers can pass it
+  /// to dependent local cleanup only after this encrypted deletion succeeds.
+  Future<String> deletePersistedSession(String sessionId) async {
+    if (sessionId.trim().isEmpty) {
+      throw ArgumentError.value(sessionId, 'sessionId', 'must not be empty');
+    }
+
+    await _storage().delete('$keyPrefix$sessionId');
+    if (latest.value?.id == sessionId) {
+      latest.value = null;
+    }
+    return sessionId;
+  }
+
   /// Loads the newest stored session, if any. Safe to call repeatedly.
   /// Returns null (and keeps [latest] unchanged) if nothing can be read.
   Future<SessionSnapshot?> loadLatest() async {
     try {
       final storage = _storage();
-      final keys = (await storage.getAllKeys())
-          .where((k) => k.startsWith(keyPrefix))
-          .toList()
-        ..sort();
+      final keys =
+          (await storage.getAllKeys())
+              .where((k) => k.startsWith(keyPrefix))
+              .toList()
+            ..sort();
       if (keys.isEmpty) return null;
 
       final key = keys.last;
@@ -113,8 +153,7 @@ class SessionRecorder {
         replyRedacted: '${data['replyRedacted'] ?? ''}',
         reply: '${data['reply'] ?? ''}',
         encryptedText: await _readEncrypted(storage, key),
-        createdAt:
-            DateTime.tryParse('${data['createdAt']}') ?? DateTime.now(),
+        createdAt: DateTime.tryParse('${data['createdAt']}') ?? DateTime.now(),
       );
       latest.value = snapshot;
       return snapshot;
@@ -123,7 +162,10 @@ class SessionRecorder {
     }
   }
 
-  Future<String> _readEncrypted(EncryptedStoragePort storage, String key) async {
+  Future<String> _readEncrypted(
+    EncryptedStoragePort storage,
+    String key,
+  ) async {
     try {
       final bytes = await storage.getEncryptedBytes(key);
       return base64Url.encode(bytes);

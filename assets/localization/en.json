@@ -189,15 +189,25 @@
       "I smiled at someone on my way"
     ]
   },
+  "action_review": {
+    "title": "Keep a small action?",
+    "intro": "Choose what you want to keep with this reflection.",
+    "selected": "Keep this",
+    "unselected": "Leave this out",
+    "confirm": "Save what you chose",
+    "saving": "Saving what you chose…",
+    "error": "This did not save. You can try again.",
+    "retry": "Try again"
+  },
   "patterns": {
-    "title": "Your gentle patterns 👣",
-    "subtitle": "Small actions you seem to return to when you are being yourself.",
+    "title": "Your observations",
+    "subtitle": "A calm view of what you chose to keep.",
     "recent": "Newest",
     "frequent": "Most noticed",
     "present": "Showing now",
     "all": "All patterns",
-    "empty_title": "No gentle patterns yet",
-    "empty_body": "Share small moments in the evening tab.\nOver time, recurring gentle actions will appear here.",
+    "empty_title": "Nothing to notice yet",
+    "empty_body": "When you keep an action, it can appear here.",
     "delete_title": "Delete pattern",
     "delete_confirm": "Delete \"{name}\"?",
     "deleted": "Pattern deleted",
@@ -223,7 +233,15 @@
     "sample_story_impact": "You give the end of the day a gentler rhythm.",
     "view": "View details",
     "hide": "Hide pattern",
-    "hidden": "Pattern hidden"
+    "hidden": "Pattern hidden",
+    "gentlePatternObservation": "You make room for a small act of care.",
+    "hide_observation": "Hide this observation",
+    "hidden_observation": "You hid this observation.",
+    "hidden_observations_title": "Hidden observations",
+    "hidden_observations_empty": "You have no hidden observations.",
+    "restore_observation": "Show it again",
+    "retry_message": "This view needs a moment. You can try again.",
+    "retry": "Try again"
   },
   "navigation": {
     "evening": "Evening",
@@ -292,7 +310,16 @@
     "badge_local": "On-device only",
     "badge_safe": "Zero-Leak masked",
     "badge_storage": "AES-256-GCM encrypted",
-    "local_native": "Encrypted local vault (this device)"
+    "local_native": "Encrypted local vault (this device)",
+    "delete_reflection_action": "Delete this reflection",
+    "delete_reflection_title": "Delete this reflection?",
+    "delete_reflection_body": "This removes this reflection from your encrypted local storage.",
+    "delete_reflection_cancel": "Keep it",
+    "delete_reflection_confirm": "Delete reflection",
+    "delete_reflection_deleting": "Deleting this reflection…",
+    "delete_reflection_error": "This reflection is still here. You can try again.",
+    "delete_reflection_provenance_error": "Your reflection was deleted, but its linked local activity still needs to be removed. You can try again.",
+    "delete_reflection_retry": "Try again"
   },
   "common_extra": {
     "delete": "Delete",

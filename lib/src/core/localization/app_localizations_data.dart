@@ -17,7 +17,7 @@ const Map<String, Map<String, dynamic>> appLocalizationData = {
       "empty_state": "لم تبدأ حوار بعد. شارك فعلاً صغيراً لتبدأ.",
       "error": "حدث خطأ. يرجى المحاولة مرة أخرى.",
       "clear_history": "مسح السجل",
-      "clear_confirmation": "هل تريد حذف كل الحوارات؟"
+      "clear_confirmation": "هل تريد حذف كل الحوارات؟",
     },
     "steps_tab": {
       "title": "خطواتك المكتشفة",
@@ -44,7 +44,7 @@ const Map<String, Map<String, dynamic>> appLocalizationData = {
       "filter_active": "العادات النشطة",
       "filter_archived": "العادات المرحلية",
       "filter_all": "جميع العادات",
-      "stale_notification": "عادتك '{name}' لم تظهر مؤخراً"
+      "stale_notification": "عادتك '{name}' لم تظهر مؤخراً",
     },
     "privacy_shield_tab": {
       "title": "درع الخصوصية",
@@ -68,7 +68,7 @@ const Map<String, Map<String, dynamic>> appLocalizationData = {
       "copied": "تم النسخ",
       "copy_redacted": "نسخ المحجوب",
       "original_protected": "البيانات الأصلية محمية",
-      "explanation": "تعرّف على كيفية حماية بياناتك"
+      "explanation": "تعرّف على كيفية حماية بياناتك",
     },
     "settings": {
       "title": "الإعدادات",
@@ -85,7 +85,7 @@ const Map<String, Map<String, dynamic>> appLocalizationData = {
       "sync_settings": "إعدادات المزامنة",
       "enable_cloud_sync": "تفعيل المزامنة السحابية",
       "notifications": "الإشعارات",
-      "enable_notifications": "تفعيل الإشعارات"
+      "enable_notifications": "تفعيل الإشعارات",
     },
     "home_screen": {
       "app_title": "SyStep",
@@ -93,13 +93,14 @@ const Map<String, Map<String, dynamic>> appLocalizationData = {
       "steps_tab_label": "الخطوات",
       "privacy_tab_label": "الخصوصية",
       "menu_settings": "الإعدادات",
-      "menu_about": "حول"
+      "menu_about": "حول",
     },
     "crisis_support": {
       "title": "نحن هنا لمساعدتك",
       "heart_emoji": "💙",
       "intro_message": "لاحظنا أن يومك قد يكون صعباً قليلاً. أنت لست وحدك.",
-      "empathy_message": "كل شعور تشعر به طبيعي وحقيقي. نحن هنا لنستمع ولنساعد.",
+      "empathy_message":
+          "كل شعور تشعر به طبيعي وحقيقي. نحن هنا لنستمع ولنساعد.",
       "emergency_numbers": "أرقام الطوارئ الجزائرية",
       "civil_protection": "🚨 الحماية المدنية",
       "civil_protection_number": "14",
@@ -128,17 +129,21 @@ const Map<String, Map<String, dynamic>> appLocalizationData = {
       "back_to_dialogue": "العودة للحوار",
       "data_protection": "🔒 بياناتك آمنة معنا",
       "no_cloud_message": "لا توجد بيانات مرسلة للسحابة",
-      "local_only_message": "كل شيء محفوظ محلياً على جهازك فقط"
+      "local_only_message": "كل شيء محفوظ محلياً على جهازك فقط",
     },
     "dialogue_responses": {
-      "opening": "مرحباً! 🌙 كيف كان يومك؟ شارك أي فعل صغير قمت به، حتى لو بدا عادياً.",
-      "gentle_push": "أحياناً الأفعال الصغيرة لها تأثير حقيقي كبير. هل تتذكر أي شيء فعلته اليوم؟",
+      "opening":
+          "مرحباً! 🌙 كيف كان يومك؟ شارك أي فعل صغير قمت به، حتى لو بدا عادياً.",
+      "gentle_push":
+          "أحياناً الأفعال الصغيرة لها تأثير حقيقي كبير. هل تتذكر أي شيء فعلته اليوم؟",
       "appreciation": "شكراً لمشاركتك هذا! 💙 هذا الفعل قد يكون أهم مما تعتقد.",
       "follow_up": "ومن هذا؟ هل كان هناك شيء آخر؟",
       "impact_msg": "أرى أن هذا الفعل كان مهماً. تخيل الأثر الذي أحدثته...",
       "encouragement": "أنت تفعل أشياء رائعة! استمر في ملاحظة قيمتك.",
-      "closing": "شكراً لمشاركتك يومك معي. تذكر أن كل فعل صغير يصنع فرقاً حقيقياً.",
-      "no_action_msg": "أحياناً نشعر أننا لم نفعل شيئاً، لكن الحقيقة أنك موجود هنا، وهذا يهم! 💙"
+      "closing":
+          "شكراً لمشاركتك يومك معي. تذكر أن كل فعل صغير يصنع فرقاً حقيقياً.",
+      "no_action_msg":
+          "أحياناً نشعر أننا لم نفعل شيئاً، لكن الحقيقة أنك موجود هنا، وهذا يهم! 💙",
     },
     "common": {
       "loading": "جاري التحميل...",
@@ -165,7 +170,7 @@ const Map<String, Map<String, dynamic>> appLocalizationData = {
       "confirmation_title": "تأكيد",
       "are_you_sure": "هل أنت متأكد؟",
       "offline_mode": "الوضع بلا إنترنت",
-      "online_mode": "متصل بالإنترنت"
+      "online_mode": "متصل بالإنترنت",
     },
     "evening": {
       "title": "مساء هادئ 🌙",
@@ -189,18 +194,28 @@ const Map<String, Map<String, dynamic>> appLocalizationData = {
         "اتصلت بشخص يهمني",
         "أخذت لحظة هدوء لنفسي",
         "شربت كوب ماء اليوم",
-        "ابتسمت لشخص في طريقي"
-      ]
+        "ابتسمت لشخص في طريقي",
+      ],
+    },
+    "action_review": {
+      "title": "هل تريد الاحتفاظ بفعل صغير؟",
+      "intro": "اختر ما تريد الاحتفاظ به مع هذا التأمل.",
+      "selected": "احتفظ بهذا",
+      "unselected": "اترك هذا",
+      "confirm": "احفظ ما اخترته",
+      "saving": "جارٍ حفظ ما اخترته…",
+      "error": "لم يُحفظ هذا. يمكنك المحاولة مجدداً.",
+      "retry": "حاول مجدداً",
     },
     "patterns": {
-      "title": "أنماطك اللطيفة 👣",
-      "subtitle": "أفعال صغيرة يبدو أنك تعود إليها عندما تكون على طبيعتك.",
+      "title": "ملاحظاتك",
+      "subtitle": "عرض هادئ لما اخترت الاحتفاظ به.",
       "recent": "الأحدث",
       "frequent": "الأكثر تكراراً",
       "present": "تظهر الآن",
       "all": "كل الأنماط",
-      "empty_title": "لا توجد أنماط لطيفة بعد",
-      "empty_body": "شارك لحظاتك الصغيرة في تبويب المساء.\nمع الوقت ستظهر هنا الأفعال التي تتكرر بلطف في يومك.",
+      "empty_title": "لا توجد ملاحظة بعد",
+      "empty_body": "عندما تحتفظ بفعل، قد يظهر هنا.",
       "delete_title": "حذف النمط",
       "delete_confirm": "هل تريد حذف \"{name}\"؟",
       "deleted": "تم حذف النمط",
@@ -226,7 +241,15 @@ const Map<String, Map<String, dynamic>> appLocalizationData = {
       "sample_story_impact": "تمنح نهاية اليوم إيقاعاً ألطف.",
       "view": "عرض التفاصيل",
       "hide": "إخفاء النمط",
-      "hidden": "تم إخفاء النمط"
+      "hidden": "تم إخفاء النمط",
+      "gentlePatternObservation": "تفسح مجالاً لفعل صغير من العناية.",
+      "hide_observation": "أخفِ هذه الملاحظة",
+      "hidden_observation": "أخفيت هذه الملاحظة.",
+      "hidden_observations_title": "ملاحظات مخفية",
+      "hidden_observations_empty": "ليس لديك ملاحظات مخفية.",
+      "restore_observation": "أظهرها مجدداً",
+      "retry_message": "تحتاج هذه الصفحة إلى لحظة. يمكنك المحاولة مجدداً.",
+      "retry": "حاول مجدداً",
     },
     "navigation": {
       "evening": "مساء",
@@ -235,7 +258,7 @@ const Map<String, Map<String, dynamic>> appLocalizationData = {
       "language": "تبديل اللغة ({target})",
       "light": "الوضع النهاري",
       "dark": "الوضع الليلي",
-      "settings": "الإعدادات"
+      "settings": "الإعدادات",
     },
     "appearance": {
       "title": "المظهر وإتاحة الوصول",
@@ -246,7 +269,8 @@ const Map<String, Map<String, dynamic>> appLocalizationData = {
       "standard": "الافتراضية الهادئة",
       "high_contrast": "تباين عالٍ",
       "color_blind": "ألوان أوضح لضعف تمييز الألوان",
-      "help": "تستخدم الواجهة أيقونات ونصوصاً بجانب اللون. التباين العالي يحسن وضوح النص والحدود."
+      "help":
+          "تستخدم الواجهة أيقونات ونصوصاً بجانب اللون. التباين العالي يحسن وضوح النص والحدود.",
     },
     "privacy": {
       "title": "درع الخصوصية 🛡️",
@@ -255,7 +279,8 @@ const Map<String, Map<String, dynamic>> appLocalizationData = {
       "select": "اختر جلسة لرؤية رحلة البيانات:",
       "real": "جلسة حقيقية من جهازك",
       "sample": "مثال توضيحي",
-      "no_real": "لا توجد جلسة حقيقية بعد. ابدأ محادثة في تبويب المساء لتظهر هنا.",
+      "no_real":
+          "لا توجد جلسة حقيقية بعد. ابدأ محادثة في تبويب المساء لتظهر هنا.",
       "original": "النص الأصلي",
       "redacted": "النص المحجوب",
       "encrypted": "النص المشفر",
@@ -283,24 +308,32 @@ const Map<String, Map<String, dynamic>> appLocalizationData = {
       "hide_examples": "إخفاء أمثلة الخصوصية",
       "examples_intro": "هذه أمثلة توضيحية، وليست من جلساتك.",
       "empty_title": "خصوصيتك تبدأ من هنا",
-      "empty_body": "بعد أول تأمل، ستظهر رحلته هنا: ما بقي على جهازك وما أُرسل بنسخة آمنة.",
+      "empty_body":
+          "بعد أول تأمل، ستظهر رحلته هنا: ما بقي على جهازك وما أُرسل بنسخة آمنة.",
       "stage_local": "1. على جهازك",
       "stage_safe": "2. نسخة آمنة للذكاء الاصطناعي",
       "stage_storage": "3. الجلسة المخزنة",
       "stage_local_subtitle": "النص الأصلي",
       "stage_safe_subtitle": "النص المحجوب",
       "stage_storage_subtitle": "حالة التخزين",
-      "transparency_note": "هذه الصفحة تشرح رحلة النص، ولا تضمن اكتشاف كل معلومة حساسة.",
+      "transparency_note":
+          "هذه الصفحة تشرح رحلة النص، ولا تضمن اكتشاف كل معلومة حساسة.",
       "session_sample": "مثال توضيحي {number}",
       "badge_local": "على جهازك فقط",
       "badge_safe": "نسخة محجوبة آمنة",
       "badge_storage": "AES-256-GCM مشفر",
-      "local_native": "خزنة محلية مشفرة (هذا الجهاز)"
+      "local_native": "خزنة محلية مشفرة (هذا الجهاز)",
+      "delete_reflection_action": "احذف هذا التأمل",
+      "delete_reflection_title": "هل تريد حذف هذا التأمل؟",
+      "delete_reflection_body": "سيُحذف هذا التأمل من التخزين المحلي المشفّر.",
+      "delete_reflection_cancel": "احتفظ به",
+      "delete_reflection_confirm": "احذف التأمل",
+      "delete_reflection_deleting": "جارٍ حذف هذا التأمل…",
+      "delete_reflection_error": "لا يزال هذا التأمل هنا. يمكنك المحاولة مجدداً.",
+      "delete_reflection_provenance_error": "حُذف تأملك، وما زال يلزم حذف نشاطه المحلي المرتبط. يمكنك المحاولة مجدداً.",
+      "delete_reflection_retry": "حاول مجدداً",
     },
-    "common_extra": {
-      "delete": "حذف",
-      "cancel": "إلغاء"
-    },
+    "common_extra": {"delete": "حذف", "cancel": "إلغاء"},
     "settings_ui": {
       "api_saved": "مفتاح محفوظ. اتركه فارغاً للإبقاء عليه.",
       "api_missing": "لم يُحفظ مفتاح بعد.",
@@ -331,10 +364,11 @@ const Map<String, Map<String, dynamic>> appLocalizationData = {
       "download_progress": "جارٍ التنزيل: {percent}%",
       "downloading_short": "جارٍ التنزيل…",
       "delete_model": "حذف ملفات النموذج المحلية",
-      "performance_note": "ملاحظة أداء: ملفات النموذج تقارب 182 MB. التحميل الأولي قد يستغرق 5–6 ثوانٍ ويستهلك حتى 945 MB من الذاكرة. يوصى بجهاز 64-bit وذاكرة 6 GB أو أكثر. القواعد الأساسية تعمل دائماً.",
+      "performance_note":
+          "ملاحظة أداء: ملفات النموذج تقارب 182 MB. التحميل الأولي قد يستغرق 5–6 ثوانٍ ويستهلك حتى 945 MB من الذاكرة. يوصى بجهاز 64-bit وذاكرة 6 GB أو أكثر. القواعد الأساسية تعمل دائماً.",
       "decima_change_failed": "تعذّر تغيير حالة Decima.",
-      "decima_download_failed": "تعذّر تنزيل Decima. حاول لاحقاً."
-    }
+      "decima_download_failed": "تعذّر تنزيل Decima. حاول لاحقاً.",
+    },
   },
   "en": {
     "app_name": "SyStep",
@@ -349,10 +383,12 @@ const Map<String, Map<String, dynamic>> appLocalizationData = {
       "send_button": "Send",
       "voice_button": "Voice",
       "loading": "Processing your message...",
-      "empty_state": "You haven't started a conversation yet. Share a small action to begin.",
+      "empty_state":
+          "You haven't started a conversation yet. Share a small action to begin.",
       "error": "An error occurred. Please try again.",
       "clear_history": "Clear History",
-      "clear_confirmation": "Are you sure you want to delete all conversations?"
+      "clear_confirmation":
+          "Are you sure you want to delete all conversations?",
     },
     "steps_tab": {
       "title": "Your Discovered Steps",
@@ -379,7 +415,7 @@ const Map<String, Map<String, dynamic>> appLocalizationData = {
       "filter_active": "Active Habits",
       "filter_archived": "Archived Habits",
       "filter_all": "All Habits",
-      "stale_notification": "Your habit '{name}' hasn't appeared recently"
+      "stale_notification": "Your habit '{name}' hasn't appeared recently",
     },
     "privacy_shield_tab": {
       "title": "Privacy Shield",
@@ -403,7 +439,7 @@ const Map<String, Map<String, dynamic>> appLocalizationData = {
       "copied": "Copied",
       "copy_redacted": "Copy Redacted",
       "original_protected": "Original data is protected",
-      "explanation": "Learn how your data is protected"
+      "explanation": "Learn how your data is protected",
     },
     "settings": {
       "title": "Settings",
@@ -416,11 +452,12 @@ const Map<String, Map<String, dynamic>> appLocalizationData = {
       "privacy_policy": "Privacy Policy",
       "version": "Version",
       "clear_data": "Clear Data",
-      "clear_data_confirmation": "This will delete all your data. This cannot be undone!",
+      "clear_data_confirmation":
+          "This will delete all your data. This cannot be undone!",
       "sync_settings": "Sync Settings",
       "enable_cloud_sync": "Enable Cloud Sync",
       "notifications": "Notifications",
-      "enable_notifications": "Enable Notifications"
+      "enable_notifications": "Enable Notifications",
     },
     "home_screen": {
       "app_title": "SyStep",
@@ -428,13 +465,15 @@ const Map<String, Map<String, dynamic>> appLocalizationData = {
       "steps_tab_label": "Steps",
       "privacy_tab_label": "Privacy",
       "menu_settings": "Settings",
-      "menu_about": "About"
+      "menu_about": "About",
     },
     "crisis_support": {
       "title": "We're Here to Help",
       "heart_emoji": "💙",
-      "intro_message": "We noticed your day might be difficult. You're not alone.",
-      "empathy_message": "Every feeling you have is natural and real. We're here to listen and help.",
+      "intro_message":
+          "We noticed your day might be difficult. You're not alone.",
+      "empathy_message":
+          "Every feeling you have is natural and real. We're here to listen and help.",
       "emergency_numbers": "Algeria Emergency Numbers",
       "civil_protection": "🚨 Civil Protection",
       "civil_protection_number": "14",
@@ -463,17 +502,23 @@ const Map<String, Map<String, dynamic>> appLocalizationData = {
       "back_to_dialogue": "Back to Dialogue",
       "data_protection": "🔒 Your data is safe with us",
       "no_cloud_message": "No data sent to the cloud",
-      "local_only_message": "Everything is saved locally on your device only"
+      "local_only_message": "Everything is saved locally on your device only",
     },
     "dialogue_responses": {
-      "opening": "Hello! 🌙 How was your day? Share any small action you did, even if it seems ordinary.",
-      "gentle_push": "Sometimes small actions have real, big impact. Do you remember anything you did today?",
-      "appreciation": "Thank you for sharing this! 💙 This action might be more important than you think.",
+      "opening":
+          "Hello! 🌙 How was your day? Share any small action you did, even if it seems ordinary.",
+      "gentle_push":
+          "Sometimes small actions have real, big impact. Do you remember anything you did today?",
+      "appreciation":
+          "Thank you for sharing this! 💙 This action might be more important than you think.",
       "follow_up": "What about this? Was there something else?",
-      "impact_msg": "I see this action was meaningful. Imagine the impact you've created...",
+      "impact_msg":
+          "I see this action was meaningful. Imagine the impact you've created...",
       "encouragement": "You're doing amazing things! Keep noticing your value.",
-      "closing": "Thank you for sharing your day with me. Remember, every small action makes a real difference.",
-      "no_action_msg": "Sometimes we feel we didn't do anything, but the truth is you're here, and that matters! 💙"
+      "closing":
+          "Thank you for sharing your day with me. Remember, every small action makes a real difference.",
+      "no_action_msg":
+          "Sometimes we feel we didn't do anything, but the truth is you're here, and that matters! 💙",
     },
     "common": {
       "loading": "Loading...",
@@ -500,12 +545,13 @@ const Map<String, Map<String, dynamic>> appLocalizationData = {
       "confirmation_title": "Confirmation",
       "are_you_sure": "Are you sure?",
       "offline_mode": "Offline Mode",
-      "online_mode": "Online"
+      "online_mode": "Online",
     },
     "evening": {
       "title": "A quiet evening 🌙",
       "prompt": "How was your day?",
-      "empty_intro": "You do not need a big achievement.\nName one small thing from your day.",
+      "empty_intro":
+          "You do not need a big achievement.\nName one small thing from your day.",
       "examples": "Could one of these help you begin?",
       "hint": "Write one small thing from your day…",
       "local_only": "🔒 Local only",
@@ -524,18 +570,28 @@ const Map<String, Map<String, dynamic>> appLocalizationData = {
         "I called someone I care about",
         "I took a quiet moment for myself",
         "I drank a glass of water",
-        "I smiled at someone on my way"
-      ]
+        "I smiled at someone on my way",
+      ],
+    },
+    "action_review": {
+      "title": "Keep a small action?",
+      "intro": "Choose what you want to keep with this reflection.",
+      "selected": "Keep this",
+      "unselected": "Leave this out",
+      "confirm": "Save what you chose",
+      "saving": "Saving what you chose…",
+      "error": "This did not save. You can try again.",
+      "retry": "Try again",
     },
     "patterns": {
-      "title": "Your gentle patterns 👣",
-      "subtitle": "Small actions you seem to return to when you are being yourself.",
+      "title": "Your observations",
+      "subtitle": "A calm view of what you chose to keep.",
       "recent": "Newest",
       "frequent": "Most noticed",
       "present": "Showing now",
       "all": "All patterns",
-      "empty_title": "No gentle patterns yet",
-      "empty_body": "Share small moments in the evening tab.\nOver time, recurring gentle actions will appear here.",
+      "empty_title": "Nothing to notice yet",
+      "empty_body": "When you keep an action, it can appear here.",
       "delete_title": "Delete pattern",
       "delete_confirm": "Delete \"{name}\"?",
       "deleted": "Pattern deleted",
@@ -552,7 +608,8 @@ const Map<String, Map<String, dynamic>> appLocalizationData = {
       "filter_present": "Showing now",
       "filter_all": "All patterns",
       "noticed": "You noticed this pattern {count} times",
-      "quiet_note": "Small actions you seem to return to when you are being yourself.",
+      "quiet_note":
+          "Small actions you seem to return to when you are being yourself.",
       "sample_water_name": "Caring for your body",
       "sample_water_impact": "You make a small space to care for yourself.",
       "sample_smile_name": "Making room for warmth",
@@ -561,7 +618,15 @@ const Map<String, Map<String, dynamic>> appLocalizationData = {
       "sample_story_impact": "You give the end of the day a gentler rhythm.",
       "view": "View details",
       "hide": "Hide pattern",
-      "hidden": "Pattern hidden"
+      "hidden": "Pattern hidden",
+      "gentlePatternObservation": "You make room for a small act of care.",
+      "hide_observation": "Hide this observation",
+      "hidden_observation": "You hid this observation.",
+      "hidden_observations_title": "Hidden observations",
+      "hidden_observations_empty": "You have no hidden observations.",
+      "restore_observation": "Show it again",
+      "retry_message": "This view needs a moment. You can try again.",
+      "retry": "Try again",
     },
     "navigation": {
       "evening": "Evening",
@@ -570,7 +635,7 @@ const Map<String, Map<String, dynamic>> appLocalizationData = {
       "language": "Switch language ({target})",
       "light": "Light mode",
       "dark": "Dark mode",
-      "settings": "Settings"
+      "settings": "Settings",
     },
     "appearance": {
       "title": "Appearance & accessibility",
@@ -581,7 +646,8 @@ const Map<String, Map<String, dynamic>> appLocalizationData = {
       "standard": "Calm default",
       "high_contrast": "High contrast",
       "color_blind": "Color-vision friendly",
-      "help": "Icons and text accompany color. High contrast improves text and border clarity."
+      "help":
+          "Icons and text accompany color. High contrast improves text and border clarity.",
     },
     "privacy": {
       "title": "Privacy Shield 🛡️",
@@ -590,7 +656,8 @@ const Map<String, Map<String, dynamic>> appLocalizationData = {
       "select": "Choose a session to see its data journey:",
       "real": "A real session from your device",
       "sample": "Illustrative example",
-      "no_real": "No real session yet. Start a conversation in the Evening tab to see one here.",
+      "no_real":
+          "No real session yet. Start a conversation in the Evening tab to see one here.",
       "original": "Original text",
       "redacted": "Redacted text",
       "encrypted": "Stored text",
@@ -611,31 +678,40 @@ const Map<String, Map<String, dynamic>> appLocalizationData = {
       "sent_copy": "The redacted text sent to the service",
       "storage_local": "Encrypted local vault (this browser)",
       "storage_sycore": "AES-256-GCM (SyCore)",
-      "subtitle": "See what stayed on your device and what left as a safe copy.",
+      "subtitle":
+          "See what stayed on your device and what left as a safe copy.",
       "latest": "Latest real reflection",
       "latest_subtitle": "A session from your device, shown transparently.",
       "examples": "View privacy examples",
       "hide_examples": "Hide privacy examples",
       "examples_intro": "These are illustrative examples, not your sessions.",
       "empty_title": "Your privacy starts here",
-      "empty_body": "After your first reflection, its journey will appear here: what stayed on your device and what left as a safe copy.",
+      "empty_body":
+          "After your first reflection, its journey will appear here: what stayed on your device and what left as a safe copy.",
       "stage_local": "1. On your device",
       "stage_safe": "2. Safe copy for AI",
       "stage_storage": "3. Stored session",
       "stage_local_subtitle": "Original reflection",
       "stage_safe_subtitle": "Redacted text",
       "stage_storage_subtitle": "Storage state",
-      "transparency_note": "This page explains the text journey; it does not guarantee that every sensitive value was detected.",
+      "transparency_note":
+          "This page explains the text journey; it does not guarantee that every sensitive value was detected.",
       "session_sample": "Illustrative example {number}",
       "badge_local": "On-device only",
       "badge_safe": "Zero-Leak masked",
       "badge_storage": "AES-256-GCM encrypted",
-      "local_native": "Encrypted local vault (this device)"
+      "local_native": "Encrypted local vault (this device)",
+      "delete_reflection_action": "Delete this reflection",
+      "delete_reflection_title": "Delete this reflection?",
+      "delete_reflection_body": "This removes this reflection from your encrypted local storage.",
+      "delete_reflection_cancel": "Keep it",
+      "delete_reflection_confirm": "Delete reflection",
+      "delete_reflection_deleting": "Deleting this reflection…",
+      "delete_reflection_error": "This reflection is still here. You can try again.",
+      "delete_reflection_provenance_error": "Your reflection was deleted, but its linked local activity still needs to be removed. You can try again.",
+      "delete_reflection_retry": "Try again",
     },
-    "common_extra": {
-      "delete": "Delete",
-      "cancel": "Cancel"
-    },
+    "common_extra": {"delete": "Delete", "cancel": "Cancel"},
     "settings_ui": {
       "api_saved": "A key is saved. Leave this blank to keep it.",
       "api_missing": "No key has been saved yet.",
@@ -645,8 +721,10 @@ const Map<String, Map<String, dynamic>> appLocalizationData = {
       "clear_saved": "Delete saved key",
       "test_gemini": "Test Gemini key",
       "checking": "Checking…",
-      "url_help": "Applies immediately when saved. Leave blank for the default URL.",
-      "key_storage": "The key is stored locally on this device without encryption.",
+      "url_help":
+          "Applies immediately when saved. Leave blank for the default URL.",
+      "key_storage":
+          "The key is stored locally on this device without encryption.",
       "save_failed": "Settings could not be saved. Please try again.",
       "invalid_url": "Enter a valid URL starting with http:// or https://",
       "key_applied": "The key was applied immediately",
@@ -666,9 +744,11 @@ const Map<String, Map<String, dynamic>> appLocalizationData = {
       "download_progress": "Downloading: {percent}%",
       "downloading_short": "Downloading…",
       "delete_model": "Delete local model files",
-      "performance_note": "Performance note: the model is about 182 MB. First load can take 5–6 seconds and use up to 945 MB of memory. A 64-bit device with 6 GB RAM or more is recommended. Core rules always remain active.",
+      "performance_note":
+          "Performance note: the model is about 182 MB. First load can take 5–6 seconds and use up to 945 MB of memory. A 64-bit device with 6 GB RAM or more is recommended. Core rules always remain active.",
       "decima_change_failed": "Decima status could not be changed.",
-      "decima_download_failed": "Decima could not be downloaded. Please try again."
-    }
-  }
+      "decima_download_failed":
+          "Decima could not be downloaded. Please try again.",
+    },
+  },
 };

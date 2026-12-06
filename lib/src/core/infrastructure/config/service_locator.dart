@@ -6,12 +6,14 @@ import 'package:path_provider/path_provider.dart';
 
 import 'package:systep/src/core/infrastructure/adapters/local_fallback_guard_adapter.dart';
 import 'package:systep/src/core/infrastructure/adapters/local_fallback_vault_adapter.dart';
+import 'package:systep/src/core/infrastructure/adapters/local_habit_detection.dart';
 import 'package:systep/src/core/infrastructure/adapters/sycore_guard_adapter.dart';
 import 'package:systep/src/core/infrastructure/adapters/sycore_vault_adapter.dart';
 import 'package:systep/src/core/infrastructure/adapters/gemini_dialogue_adapter.dart';
 import 'package:systep/src/core/infrastructure/adapters/local_dialogue_engine.dart';
 import 'package:systep/src/core/domain/ports/privacy_guard_port.dart';
 import 'package:systep/src/core/domain/ports/encrypted_storage_port.dart';
+import 'package:systep/src/core/domain/ports/habit_detection_port.dart';
 import 'package:systep/src/core/domain/ports/dialogue_engine_port.dart';
 import 'package:systep/src/core/domain/entities/gemini_api_status.dart';
 import 'package:systep/src/core/infrastructure/config/settings_repository.dart';
@@ -23,8 +25,11 @@ import 'package:systep/src/app/settings/settings_cubit.dart';
 import 'package:systep/src/features/dialogue/logic/cubit/dialogue_cubit.dart';
 import 'package:systep/src/features/dialogue/logic/dialogue_pipeline.dart';
 import 'package:systep/src/features/dialogue/logic/session_recorder.dart';
+import 'package:systep/src/features/habits/logic/cubit/action_review_cubit.dart';
+import 'package:systep/src/features/habits/logic/cubit/gentle_patterns_cubit.dart';
 import 'package:systep/src/features/habits/logic/cubit/habits_cubit.dart';
 import 'package:systep/src/features/privacy/logic/cubit/privacy_cubit.dart';
+import 'package:systep/src/features/privacy/logic/cubit/reflection_deletion_cubit.dart';
 
 final getIt = GetIt.instance;
 
@@ -192,6 +197,15 @@ Future<void> _registerCubits() async {
     getIt.registerSingleton<T>(instance);
   }
 
+  await replace<HabitDetectionPort>(
+    LocalHabitDetection(vault: encryptedStorage),
+  );
+  await replace<ActionReviewCubit>(
+    ActionReviewCubit(habitDetection: getIt<HabitDetectionPort>()),
+  );
+  await replace<GentlePatternsCubit>(
+    GentlePatternsCubit(habitDetection: getIt<HabitDetectionPort>()),
+  );
   await replace<DialogueCubit>(
     DialogueCubit(encryptedStorage: encryptedStorage),
   );
@@ -227,9 +241,7 @@ Future<bool> reRegisterEncryptedStorage({bool useLocalFallback = false}) async {
 }
 
 /// Set up dependency injection with real adapters by default
-Future<void> setupServiceLocator({
-  bool useLocalFallback = false,
-}) async {
+Future<void> setupServiceLocator({bool useLocalFallback = false}) async {
   try {
     // ============================================================
     // SETTINGS: saved setting > dotenv > default
@@ -251,7 +263,9 @@ Future<void> setupServiceLocator({
     if (!useLocalFallback) {
       try {
         debugPrint('📌 Initializing real SycoreGuardAdapter...');
-        final realGuard = SycoreGuardAdapter(classifier: () => decima.classifier);
+        final realGuard = SycoreGuardAdapter(
+          classifier: () => decima.classifier,
+        );
         getIt.registerSingleton<PrivacyGuardPort>(realGuard);
         debugPrint('✓ SycoreGuardAdapter registered successfully');
       } catch (e) {
@@ -306,6 +320,13 @@ Future<void> setupServiceLocator({
     // adapters are used immediately.
     final recorder = SessionRecorder(() => getIt<EncryptedStoragePort>());
     getIt.registerSingleton<SessionRecorder>(recorder);
+    getIt.registerSingleton<ReflectionDeletionCubit>(
+      ReflectionDeletionCubit(
+        recorder: recorder,
+        habitDetection: () => getIt<HabitDetectionPort>(),
+        refreshGentlePatterns: () => getIt<GentlePatternsCubit>().refresh(),
+      ),
+    );
     getIt.registerSingleton<DialoguePipeline>(
       DialoguePipeline(
         guard: privacyGuard,
@@ -315,9 +336,7 @@ Future<void> setupServiceLocator({
     );
 
     debugPrint('✓ Service Locator initialized successfully');
-    debugPrint(
-      '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━',
-    );
+    debugPrint('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
     debugPrint('Pipeline Configuration:');
     debugPrint('  Privacy Guard: ${getIt<PrivacyGuardPort>().runtimeType}');
     debugPrint('  Decima: ${decima.state.value.phase.name}');
@@ -327,13 +346,13 @@ Future<void> setupServiceLocator({
     debugPrint('  Dialogue Engine: ${getIt<DialogueEnginePort>().runtimeType}');
     debugPrint('  DialogueCubit: registered');
     debugPrint('  HabitsCubit: registered');
+    debugPrint('  GentlePatternsCubit: registered');
     debugPrint('  PrivacyCubit: registered');
+    debugPrint('  ReflectionDeletionCubit: registered');
     debugPrint('  SettingsCubit: registered');
     debugPrint('  SessionRecorder: registered');
     debugPrint('  DialoguePipeline: registered');
-    debugPrint(
-      '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━',
-    );
+    debugPrint('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
   } catch (e) {
     debugPrint('✗ Critical error initializing Service Locator: $e');
     rethrow;

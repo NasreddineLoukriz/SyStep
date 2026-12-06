@@ -13,11 +13,11 @@ void main() {
   });
 
   Future<SessionSnapshot> save(String original) => recorder.record(
-        original: original,
-        redacted: 'r:$original',
-        replyRedacted: 'a:$original',
-        reply: 'A:$original',
-      );
+    original: original,
+    redacted: 'r:$original',
+    replyRedacted: 'a:$original',
+    reply: 'A:$original',
+  );
 
   test('loadLatest returns null when nothing is stored', () async {
     expect(await recorder.loadLatest(), isNull);
@@ -76,14 +76,48 @@ void main() {
     expect(second.data, hasLength(1));
   });
 
-  test('loadLatest returns null instead of throwing on storage errors',
-      () async {
-    final broken = SessionRecorder(() => throw StateError('no storage'));
-    expect(await broken.loadLatest(), isNull);
-  });
+  test(
+    'loadLatest returns null instead of throwing on storage errors',
+    () async {
+      final broken = SessionRecorder(() => throw StateError('no storage'));
+      expect(await broken.loadLatest(), isNull);
+    },
+  );
 
   test('record propagates storage write errors to the caller', () async {
     storage.failWrites = true;
     expect(() => save('x'), throwsStateError);
   });
+
+  test(
+    'deletes only the requested encrypted session and returns its ID',
+    () async {
+      final first = await save('first');
+      await Future<void>.delayed(const Duration(milliseconds: 2));
+      final second = await save('second');
+
+      final acceptedId = await recorder.deletePersistedSession(second.id);
+
+      expect(acceptedId, second.id);
+      expect(storage.data, contains('session_${first.id}'));
+      expect(storage.data, isNot(contains('session_${second.id}')));
+      expect(recorder.latest.value, isNull);
+    },
+  );
+
+  test(
+    'does not clear the latest snapshot when encrypted deletion fails',
+    () async {
+      final snapshot = await save('keep');
+      storage.failDeletes = true;
+
+      await expectLater(
+        recorder.deletePersistedSession(snapshot.id),
+        throwsStateError,
+      );
+
+      expect(recorder.latest.value!.id, snapshot.id);
+      expect(storage.data, contains('session_${snapshot.id}'));
+    },
+  );
 }

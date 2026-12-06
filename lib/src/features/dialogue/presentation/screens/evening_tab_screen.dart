@@ -7,6 +7,7 @@ import 'package:systep/src/core/widgets/cloud_handoff_card.dart';
 import 'package:systep/src/core/widgets/dialogue_bubble.dart';
 import 'package:systep/src/core/widgets/input_field.dart';
 import 'package:systep/src/features/dialogue/logic/dialogue_pipeline.dart';
+import 'package:systep/src/features/habits/presentation/widgets/action_review_sheet.dart';
 
 class EveningTabScreen extends StatefulWidget {
   /// [pipeline] is optional and only meant for tests; by default the
@@ -91,25 +92,30 @@ class _EveningTabScreenState extends State<EveningTabScreen> {
     );
     if (!mounted) return;
 
+    String? reviewReflectionId;
+    DateTime? reviewReflectedAt;
     setState(() {
       switch (result) {
         case PipelineReply(
-            :final reply,
-            :final redactedText,
-            :final displayText,
-            :final displayMetadata,
-            :final saved
-          ):
+          :final reply,
+          :final redactedText,
+          :final displayText,
+          :final displayMetadata,
+          :final saved,
+          :final provenance,
+        ):
           _messages[userMessageIndex]
             ..['cloudState'] = 'sent'
             ..['cloudText'] = redactedText;
           _redactedHistory
-            ..add(DialogueMessage(
-              id: DateTime.now().microsecondsSinceEpoch.toString(),
-              role: 'user',
-              content: redactedText,
-              timestamp: DateTime.now(),
-            ))
+            ..add(
+              DialogueMessage(
+                id: DateTime.now().microsecondsSinceEpoch.toString(),
+                role: 'user',
+                content: redactedText,
+                timestamp: DateTime.now(),
+              ),
+            )
             ..add(reply);
           // The history keeps the tokenized reply; the screen shows the reply
           // with names and numbers restored locally.
@@ -122,7 +128,12 @@ class _EveningTabScreenState extends State<EveningTabScreen> {
             'impact': _metadataText(displayMetadata, 'impact'),
             'question': _metadataText(displayMetadata, 'question'),
           });
-          if (!saved) _notifySaveFailed();
+          if (!saved) {
+            _notifySaveFailed();
+          } else if (provenance != null) {
+            reviewReflectionId = provenance.sessionId;
+            reviewReflectedAt = provenance.recordedAt;
+          }
         case PipelineCrisis(:final redactedText, :final localNotice):
           _messages[userMessageIndex]
             ..['cloudState'] = 'notSent'
@@ -145,6 +156,15 @@ class _EveningTabScreenState extends State<EveningTabScreen> {
       _isLoading = false;
     });
     _scrollToBottom();
+
+    if (reviewReflectionId != null && reviewReflectedAt != null && mounted) {
+      await ActionReviewSheet.present(
+        context,
+        reflectionId: reviewReflectionId!,
+        reflection: userMessage,
+        reflectedAt: reviewReflectedAt!,
+      );
+    }
   }
 
   String _actionString(Map<String, dynamic> metadata) {
@@ -220,10 +240,7 @@ class _EveningTabScreenState extends State<EveningTabScreen> {
             decoration: BoxDecoration(
               color: colors.surface,
               border: Border(
-                bottom: BorderSide(
-                  color: colors.divider,
-                  width: 1,
-                ),
+                bottom: BorderSide(color: colors.divider, width: 1),
               ),
             ),
             child: Column(
@@ -330,17 +347,17 @@ class _EveningTabScreenState extends State<EveningTabScreen> {
                   const SizedBox(height: 12),
                   Text(
                     context.l10n.text('evening.empty_intro'),
-                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          color: colors.textMuted,
-                        ),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.bodyLarge?.copyWith(color: colors.textMuted),
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 28),
                   Text(
                     context.l10n.text('evening.examples'),
                     style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                          fontWeight: FontWeight.w600,
-                        ),
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                   const SizedBox(height: 12),
                   Wrap(
@@ -355,11 +372,10 @@ class _EveningTabScreenState extends State<EveningTabScreen> {
                           onPressed: _isLoading
                               ? null
                               : () => _sendQuickExample(example),
-                          backgroundColor:
-                              colors.primaryContainer.withValues(alpha: 0.2),
-                          labelStyle: Theme.of(context)
-                              .textTheme
-                              .bodyMedium
+                          backgroundColor: colors.primaryContainer.withValues(
+                            alpha: 0.2,
+                          ),
+                          labelStyle: Theme.of(context).textTheme.bodyMedium
                               ?.copyWith(color: colors.primary),
                           side: BorderSide(
                             color: colors.primary.withValues(alpha: 0.3),
@@ -376,5 +392,4 @@ class _EveningTabScreenState extends State<EveningTabScreen> {
       ),
     );
   }
-
 }
